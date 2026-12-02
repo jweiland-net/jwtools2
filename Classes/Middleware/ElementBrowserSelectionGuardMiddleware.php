@@ -29,13 +29,13 @@ use TYPO3\CMS\Core\Page\PageRenderer;
  */
 final readonly class ElementBrowserSelectionGuardMiddleware implements MiddlewareInterface
 {
-    private const string ROUTE_IDENTIFIER = 'wizard_element_browser';
+    private const ROUTE_IDENTIFIER = 'wizard_element_browser';
 
-    private const string JAVASCRIPT_MODULE = '@jweiland/jwtools2/element-browser-selection-guard.js';
+    private const JAVASCRIPT_MODULE = '@jweiland/jwtools2/element-browser-selection-guard.js';
 
-    private const string LANGUAGE_FILE = 'EXT:jwtools2/Resources/Private/Language/locallang_mod.xlf';
+    private const LANGUAGE_FILE = 'EXT:jwtools2/Resources/Private/Language/locallang_mod.xlf';
 
-    private const string LANGUAGE_LABEL_PREFIX = 'fileBrowser.notification.';
+    private const LANGUAGE_LABEL_PREFIX = 'fileBrowser.notification.';
 
     public function __construct(
         private FileMetaDataValidationService $fileMetaDataValidationService,

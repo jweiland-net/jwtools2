@@ -10,6 +10,11 @@ ChangeLog
 ..  contents::
     :local:
 
+Version 8.2.3
+=============
+
+*   [BUGFIX] Fix ParseError on PHP 8.2 by removing typed class constants
+
 Version 8.2.2
 =============
 
