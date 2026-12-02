@@ -21,7 +21,7 @@ use TYPO3\CMS\Core\TypoScript\IncludeTree\Event\BeforeLoadedUserTsConfigEvent;
  */
 final readonly class AddPageIdInPageTreeEventListener
 {
-    private const string USER_TS_CONFIG = 'options.pageTree.showPageIdWithTitle = 1';
+    private const USER_TS_CONFIG = 'options.pageTree.showPageIdWithTitle = 1';
 
     public function __construct(
         private ExtensionConfiguration $extensionConfiguration,
