@@ -199,8 +199,8 @@
 				<source>Required: select at least one configuration. The list combines the configurations of all sites, so not every site has to use each of them.</source>
 			<target state="needs-translation">Required: select at least one configuration. The list combines the configurations of all sites, so not every site has to use each of them.</target></trans-unit>
       <trans-unit id="mod.solr.clearFullIndex.summary.ready.sites" xml:space="preserve">
-				<source>Sites affected: %s (all sites listed below)</source>
-			<target state="needs-translation">Sites affected: %s (all sites listed below)</target></trans-unit>
+				<source>Sites affected: %s (all sites listed below, root pages without usable Solr configuration are skipped)</source>
+			<target state="needs-translation">Sites affected: %s (all sites listed below, root pages without usable Solr configuration are skipped)</target></trans-unit>
       <trans-unit id="mod.solr.clearFullIndex.warning.message" xml:space="preserve">
 				<source>The selected entries of ALL listed sites will be deleted immediately. They have to be added to the index queue and indexed again afterwards.</source>
 			<target state="needs-translation">The selected entries of ALL listed sites will be deleted immediately. They have to be added to the index queue and indexed again afterwards.</target></trans-unit>
@@ -213,6 +213,24 @@
       <trans-unit id="mod.solr.validation.error" xml:space="preserve">
 				<source>Error</source>
 			<target state="needs-translation">Error</target></trans-unit>
+      <trans-unit id="mod.solr.clearFullIndex.configurations.loading" xml:space="preserve">
+				<source>Loading the index queue configurations of all root pages…</source>
+			<target state="needs-translation">Loading the index queue configurations of all root pages…</target></trans-unit>
+      <trans-unit id="mod.solr.skipReason.pageNotFound" xml:space="preserve">
+				<source>root page not found</source>
+			<target state="needs-translation">root page not found</target></trans-unit>
+      <trans-unit id="mod.solr.skipReason.noSiteRoot" xml:space="preserve">
+				<source>page is not marked as site root</source>
+			<target state="needs-translation">page is not marked as site root</target></trans-unit>
+      <trans-unit id="mod.solr.skipReason.noSolrSite" xml:space="preserve">
+				<source>no Solr site available</source>
+			<target state="needs-translation">no Solr site available</target></trans-unit>
+      <trans-unit id="mod.solr.skipReason.solrDisabled" xml:space="preserve">
+				<source>no Solr configuration</source>
+			<target state="needs-translation">no Solr configuration</target></trans-unit>
+      <trans-unit id="mod.solr.skipReason.noIndexConfiguration" xml:space="preserve">
+				<source>no enabled index queue configuration</source>
+			<target state="needs-translation">no enabled index queue configuration</target></trans-unit>
       <trans-unit id="mod.solr.js.indexQueueModal.title" xml:space="preserve">
 				<source>Create Solr index queue</source>
 			<target state="needs-translation">Create Solr index queue</target></trans-unit>
@@ -285,6 +303,39 @@
       <trans-unit id="mod.solr.js.clearFullIndex.notification.error" xml:space="preserve">
 				<source>Clearing root page %s failed: %s</source>
 			<target state="needs-translation">Clearing root page %s failed: %s</target></trans-unit>
+      <trans-unit id="mod.solr.js.status.skipped" xml:space="preserve">
+				<source>Skipped: %s</source>
+			<target state="needs-translation">Skipped: %s</target></trans-unit>
+      <trans-unit id="mod.solr.js.status.error" xml:space="preserve">
+				<source>Error</source>
+			<target state="needs-translation">Error</target></trans-unit>
+      <trans-unit id="mod.solr.js.notification.counts" xml:space="preserve">
+				<source>%s done, %s skipped.</source>
+			<target state="needs-translation">%s done, %s skipped.</target></trans-unit>
+      <trans-unit id="mod.solr.js.notification.countsWithErrors" xml:space="preserve">
+				<source>%s done, %s skipped, %s failed.</source>
+			<target state="needs-translation">%s done, %s skipped, %s failed.</target></trans-unit>
+      <trans-unit id="mod.solr.js.notification.progress.updated" xml:space="preserve">
+				<source>The Solr progress has been updated for all root pages.</source>
+			<target state="needs-translation">The Solr progress has been updated for all root pages.</target></trans-unit>
+      <trans-unit id="mod.solr.js.notification.warning.title" xml:space="preserve">
+				<source>Finished with errors</source>
+			<target state="needs-translation">Finished with errors</target></trans-unit>
+      <trans-unit id="mod.solr.js.notification.skipped.title" xml:space="preserve">
+				<source>Skipped</source>
+			<target state="needs-translation">Skipped</target></trans-unit>
+      <trans-unit id="mod.solr.js.notification.skipped.site" xml:space="preserve">
+				<source>Root page "%s" was skipped: %s</source>
+			<target state="needs-translation">Root page "%s" was skipped: %s</target></trans-unit>
+      <trans-unit id="mod.solr.js.notification.error.rootPage" xml:space="preserve">
+				<source>Processing root page %s failed: %s</source>
+			<target state="needs-translation">Processing root page %s failed: %s</target></trans-unit>
+      <trans-unit id="mod.solr.js.configurationNames.loading" xml:space="preserve">
+				<source>Loading configurations… %s/%s</source>
+			<target state="needs-translation">Loading configurations… %s/%s</target></trans-unit>
+      <trans-unit id="mod.solr.js.configurationNames.error" xml:space="preserve">
+				<source>The index queue configurations could not be loaded: %s</source>
+			<target state="needs-translation">The index queue configurations could not be loaded: %s</target></trans-unit>
       <trans-unit id="fileMetaData.title">
         <source>File metadata overview</source>
         <target state="needs-translation">File metadata overview</target>
