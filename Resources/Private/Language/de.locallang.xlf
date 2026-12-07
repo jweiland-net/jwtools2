@@ -60,8 +60,8 @@
 				<target>Solr-Fortschritt anzeigen</target>
 			</trans-unit>
 			<trans-unit id="mod.solr.button.createIndexQueue" xml:space="preserve" approved="yes">
-				<source>Create Solr index queue</source>
-				<target>Solr-Index-Queue erstellen</target>
+				<source>Create Solr index queue…</source>
+				<target>Solr-Index-Queue erstellen…</target>
 			</trans-unit>
 			<trans-unit id="mod.solr.table.uid" xml:space="preserve" approved="yes">
 				<source>UID</source>
@@ -94,6 +94,10 @@
 			<trans-unit id="mod.solr.action.clearIndex" xml:space="preserve" approved="yes">
 				<source>Clear index…</source>
 				<target>Index leeren …</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.action.createIndexQueue" xml:space="preserve" approved="yes">
+				<source>Create index queue…</source>
+				<target>Index-Queue erstellen…</target>
 			</trans-unit>
 			<trans-unit id="mod.solr.noRootPages.title" xml:space="preserve" approved="yes">
 				<source>No root pages found</source>
@@ -218,6 +222,78 @@
 			<trans-unit id="mod.solr.validation.error" xml:space="preserve" approved="yes">
 				<source>Error</source>
 				<target>Fehler</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.indexQueueModal.title" xml:space="preserve" approved="yes">
+				<source>Create Solr index queue</source>
+				<target>Solr-Index-Queue erstellen</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.indexQueueModal.description.allSites" xml:space="preserve" approved="yes">
+				<source>Select the index queue configurations to be initialized for all root pages. Configurations that are not enabled for a root page are skipped.</source>
+				<target>Wählen Sie die Index-Queue-Konfigurationen aus, die für alle Root-Seiten initialisiert werden sollen. Konfigurationen, die für eine Root-Seite nicht aktiviert sind, werden übersprungen.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.indexQueueModal.description.site" xml:space="preserve" approved="yes">
+				<source>Select the index queue configurations to be initialized for root page "%s" (UID %s).</source>
+				<target>Wählen Sie die Index-Queue-Konfigurationen aus, die für die Root-Seite „%s“ (UID %s) initialisiert werden sollen.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.indexQueueModal.configurations" xml:space="preserve" approved="yes">
+				<source>Index queue configurations</source>
+				<target>Index-Queue-Konfigurationen</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.indexQueueModal.noSelection" xml:space="preserve" approved="yes">
+				<source>Please select at least one configuration.</source>
+				<target>Bitte wählen Sie mindestens eine Konfiguration aus.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.indexQueueModal.selectAll" xml:space="preserve" approved="yes">
+				<source>Select all</source>
+				<target>Alle auswählen</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.indexQueueModal.deselectAll" xml:space="preserve" approved="yes">
+				<source>Deselect all</source>
+				<target>Alle abwählen</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.indexQueueModal.noConfigurations" xml:space="preserve" approved="yes">
+				<source>No enabled index queue configurations found.</source>
+				<target>Es wurden keine aktivierten Index-Queue-Konfigurationen gefunden.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.indexQueueModal.button.cancel" xml:space="preserve" approved="yes">
+				<source>Cancel</source>
+				<target>Abbrechen</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.indexQueueModal.button.create" xml:space="preserve" approved="yes">
+				<source>Create index queue</source>
+				<target>Index-Queue erstellen</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.status.created" xml:space="preserve" approved="yes">
+				<source>Created: %s</source>
+				<target>Erstellt: %s</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.status.failed" xml:space="preserve" approved="yes">
+				<source>Failed: %s</source>
+				<target>Fehlgeschlagen: %s</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.status.nothingToCreate" xml:space="preserve" approved="yes">
+				<source>No selected configuration enabled</source>
+				<target>Keine ausgewählte Konfiguration aktiviert</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.notification.success.title" xml:space="preserve" approved="yes">
+				<source>Success</source>
+				<target>Erfolg</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.notification.created.allSites" xml:space="preserve" approved="yes">
+				<source>The index queue has been created for all root pages.</source>
+				<target>Die Index-Queue wurde für alle Root-Seiten erstellt.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.notification.created.site" xml:space="preserve" approved="yes">
+				<source>The index queue has been created for root page "%s".</source>
+				<target>Die Index-Queue wurde für die Root-Seite „%s“ erstellt.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.notification.error.title" xml:space="preserve" approved="yes">
+				<source>Error</source>
+				<target>Fehler</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.notification.error.message" xml:space="preserve" approved="yes">
+				<source>The request for at least one root page failed. Please check the logs.</source>
+				<target>Die Anfrage für mindestens eine Root-Seite ist fehlgeschlagen. Bitte prüfen Sie die Logs.</target>
 			</trans-unit>
 
 			<trans-unit id="fileMetaData.title">

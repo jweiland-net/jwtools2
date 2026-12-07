@@ -57,13 +57,37 @@ class SolrController extends AbstractController
 
     public function listAction(): ResponseInterface
     {
-        $this->moduleTemplate->assign(
-            'sites',
-            $this->sortSitesByRootPageUid($this->solrRepository->findAllAvailableSites()),
+        $sites = $this->sortSitesByRootPageUid($this->solrRepository->findAllAvailableSites());
+        $this->pageRenderer->addInlineLanguageLabelFile(
+            'EXT:jwtools2/Resources/Private/Language/locallang.xlf',
+            'mod.solr.js.',
         );
+
+        $this->moduleTemplate->assign('sites', $sites);
+        $this->moduleTemplate->assign('configurationNamesOfAllSites', $this->getEnabledConfigurationNamesOfSites($sites));
         $this->moduleTemplate->assign('currentRootPageUid', $this->registry->get('jwtools2-solr', 'rootPageId', 0));
 
         return $this->moduleTemplate->renderResponse('Solr/List');
+    }
+
+    /**
+     * Union of the enabled index queue configuration names of all given sites
+     * in order of their first occurrence.
+     *
+     * @param Site[] $sites
+     * @return string[]
+     */
+    private function getEnabledConfigurationNamesOfSites(array $sites): array
+    {
+        $configurationNames = [];
+        foreach ($sites as $site) {
+            $configurationNames = array_merge(
+                $configurationNames,
+                $site->getSolrConfiguration()->getEnabledIndexQueueConfigurationNames(),
+            );
+        }
+
+        return array_values(array_unique($configurationNames));
     }
 
     /**
