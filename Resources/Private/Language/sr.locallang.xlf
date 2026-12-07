@@ -33,6 +33,258 @@
       <trans-unit id="mod.solr.configuredRootPages" xml:space="preserve">
 				<source>Root Pages with Solr configuration</source>
 			<target state="needs-translation">Root Pages with Solr configuration</target></trans-unit>
+      <trans-unit id="mod.solr.configuredRootPages.description" xml:space="preserve">
+				<source>Load the indexing progress or create the index queue for all listed root pages. The root pages are processed one after another.</source>
+			<target state="needs-translation">Load the indexing progress or create the index queue for all listed root pages. The root pages are processed one after another.</target></trans-unit>
+      <trans-unit id="mod.solr.memoryUsage.description" xml:space="preserve">
+				<source>Peak memory usage: %s %% of the PHP memory_limit</source>
+			<target state="needs-translation">Peak memory usage: %s %% of the PHP memory_limit</target></trans-unit>
+      <trans-unit id="mod.solr.actions.allSites" xml:space="preserve">
+				<source>Actions for all root pages</source>
+			<target state="needs-translation">Actions for all root pages</target></trans-unit>
+      <trans-unit id="mod.solr.button.showProgress" xml:space="preserve">
+				<source>Show Solr progress</source>
+			<target state="needs-translation">Show Solr progress</target></trans-unit>
+      <trans-unit id="mod.solr.button.createIndexQueue" xml:space="preserve">
+				<source>Create Solr index queue…</source>
+			<target state="needs-translation">Create Solr index queue…</target></trans-unit>
+      <trans-unit id="mod.solr.table.uid" xml:space="preserve">
+				<source>UID</source>
+			<target state="needs-translation">UID</target></trans-unit>
+      <trans-unit id="mod.solr.table.title" xml:space="preserve">
+				<source>Title</source>
+			<target state="needs-translation">Title</target></trans-unit>
+      <trans-unit id="mod.solr.table.status" xml:space="preserve">
+				<source>Status</source>
+			<target state="needs-translation">Status</target></trans-unit>
+      <trans-unit id="mod.solr.table.actions" xml:space="preserve">
+				<source>Actions</source>
+			<target state="needs-translation">Actions</target></trans-unit>
+      <trans-unit id="mod.solr.status.indexing" xml:space="preserve">
+				<source>Currently indexing</source>
+			<target state="needs-translation">Currently indexing</target></trans-unit>
+      <trans-unit id="mod.solr.status.notLoaded" xml:space="preserve">
+				<source>Not loaded yet</source>
+			<target state="needs-translation">Not loaded yet</target></trans-unit>
+      <trans-unit id="mod.solr.action.show" xml:space="preserve">
+				<source>Show details</source>
+			<target state="needs-translation">Show details</target></trans-unit>
+      <trans-unit id="mod.solr.action.clearIndex" xml:space="preserve">
+				<source>Clear index…</source>
+			<target state="needs-translation">Clear index…</target></trans-unit>
+      <trans-unit id="mod.solr.action.createIndexQueue" xml:space="preserve">
+				<source>Create index queue…</source>
+			<target state="needs-translation">Create index queue…</target></trans-unit>
+      <trans-unit id="mod.solr.noRootPages.title" xml:space="preserve">
+				<source>No root pages found</source>
+			<target state="needs-translation">No root pages found</target></trans-unit>
+      <trans-unit id="mod.solr.noRootPages.message" xml:space="preserve">
+				<source>There are currently no root pages with a Solr configuration.</source>
+			<target state="needs-translation">There are currently no root pages with a Solr configuration.</target></trans-unit>
+      <trans-unit id="mod.solr.show.nextRun.title" xml:space="preserve">
+				<source>Next scheduler run</source>
+			<target state="needs-translation">Next scheduler run</target></trans-unit>
+      <trans-unit id="mod.solr.show.nextRun.message" xml:space="preserve">
+				<source>This site will be processed in approximately %s seconds.</source>
+			<target state="needs-translation">This site will be processed in approximately %s seconds.</target></trans-unit>
+      <trans-unit id="mod.solr.show.nextRun.unknown" xml:space="preserve">
+				<source>The next run could not be calculated. Either the scheduler task is missing or has never been executed, or this site is being processed right now.</source>
+			<target state="needs-translation">The next run could not be calculated. Either the scheduler task is missing or has never been executed, or this site is being processed right now.</target></trans-unit>
+      <trans-unit id="mod.solr.show.configurationNames" xml:space="preserve">
+				<source>Enabled index queue configurations</source>
+			<target state="needs-translation">Enabled index queue configurations</target></trans-unit>
+      <trans-unit id="mod.solr.show.configurationNames.description" xml:space="preserve">
+				<source>Select a configuration to index a single record immediately.</source>
+			<target state="needs-translation">Select a configuration to index a single record immediately.</target></trans-unit>
+      <trans-unit id="mod.solr.show.noConfigurationNames.title" xml:space="preserve">
+				<source>No configurations enabled</source>
+			<target state="needs-translation">No configurations enabled</target></trans-unit>
+      <trans-unit id="mod.solr.show.noConfigurationNames.message" xml:space="preserve">
+				<source>This site has no enabled index queue configurations.</source>
+			<target state="needs-translation">This site has no enabled index queue configurations.</target></trans-unit>
+      <trans-unit id="mod.solr.indexQueue.title" xml:space="preserve">
+				<source>Index single record</source>
+			<target state="needs-translation">Index single record</target></trans-unit>
+      <trans-unit id="mod.solr.indexQueue.description" xml:space="preserve">
+				<source>Index queue configuration "%s" of site "%s"</source>
+			<target state="needs-translation">Index queue configuration "%s" of site "%s"</target></trans-unit>
+      <trans-unit id="mod.solr.indexQueue.recordUid" xml:space="preserve">
+				<source>Record UID</source>
+			<target state="needs-translation">Record UID</target></trans-unit>
+      <trans-unit id="mod.solr.indexQueue.recordUid.description" xml:space="preserve">
+				<source>The record must already exist in the Solr index queue of this site.</source>
+			<target state="needs-translation">The record must already exist in the Solr index queue of this site.</target></trans-unit>
+      <trans-unit id="mod.solr.indexQueue.submit" xml:space="preserve">
+				<source>Start indexing</source>
+			<target state="needs-translation">Start indexing</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.title" xml:space="preserve">
+				<source>Clear index</source>
+			<target state="needs-translation">Clear index</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.site" xml:space="preserve">
+				<source>Site: %s (UID %s)</source>
+			<target state="needs-translation">Site: %s (UID %s)</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.intro" xml:space="preserve">
+				<source>Clearing needs two selections: the index queue configurations (step 1) and what should be cleared for them (step 2). Both are required.</source>
+			<target state="needs-translation">Clearing needs two selections: the index queue configurations (step 1) and what should be cleared for them (step 2). Both are required.</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.connector" xml:space="preserve">
+				<source>and</source>
+			<target state="needs-translation">and</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.step" xml:space="preserve">
+				<source>Step %s:</source>
+			<target state="needs-translation">Step %s:</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.step.configurations.title" xml:space="preserve">
+				<source>Select configurations</source>
+			<target state="needs-translation">Select configurations</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.step.configurations.help" xml:space="preserve">
+				<source>Required: select at least one configuration. Only entries of the selected configurations will be removed.</source>
+			<target state="needs-translation">Required: select at least one configuration. Only entries of the selected configurations will be removed.</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.step.configurations.error" xml:space="preserve">
+				<source>Please select at least one index queue configuration.</source>
+			<target state="needs-translation">Please select at least one index queue configuration.</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.step.targets.title" xml:space="preserve">
+				<source>Select what to clear</source>
+			<target state="needs-translation">Select what to clear</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.step.targets.help" xml:space="preserve">
+				<source>Required: select at least one entry. It will be cleared for each configuration selected in step 1.</source>
+			<target state="needs-translation">Required: select at least one entry. It will be cleared for each configuration selected in step 1.</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.step.targets.error" xml:space="preserve">
+				<source>Please select at least one entry that should be cleared.</source>
+			<target state="needs-translation">Please select at least one entry that should be cleared.</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.step.review.title" xml:space="preserve">
+				<source>Review and clear</source>
+			<target state="needs-translation">Review and clear</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.summary.incomplete.title" xml:space="preserve">
+				<source>Selection incomplete</source>
+			<target state="needs-translation">Selection incomplete</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.summary.incomplete.empty" xml:space="preserve">
+				<source>Select at least one configuration in step 1 and at least one entry in step 2.</source>
+			<target state="needs-translation">Select at least one configuration in step 1 and at least one entry in step 2.</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.summary.incomplete.missingTargets" xml:space="preserve">
+				<source>Configurations are selected. Now select in step 2 what should be cleared.</source>
+			<target state="needs-translation">Configurations are selected. Now select in step 2 what should be cleared.</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.summary.incomplete.missingConfigurations" xml:space="preserve">
+				<source>Entries to clear are selected. Now select at least one configuration in step 1.</source>
+			<target state="needs-translation">Entries to clear are selected. Now select at least one configuration in step 1.</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.summary.ready.title" xml:space="preserve">
+				<source>The following will be cleared</source>
+			<target state="needs-translation">The following will be cleared</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.summary.ready.configurations" xml:space="preserve">
+				<source>for each of these configurations:</source>
+			<target state="needs-translation">for each of these configurations:</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.target.item" xml:space="preserve">
+				<source>Local Solr table tx_solr_indexqueue_item</source>
+			<target state="needs-translation">Local Solr table tx_solr_indexqueue_item</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.target.file" xml:space="preserve">
+				<source>Local Solr table tx_solr_indexqueue_file</source>
+			<target state="needs-translation">Local Solr table tx_solr_indexqueue_file</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.target.solr" xml:space="preserve">
+				<source>Documents in the Solr index on the Solr server</source>
+			<target state="needs-translation">Documents in the Solr index on the Solr server</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.warning.title" xml:space="preserve">
+				<source>This cannot be undone</source>
+			<target state="needs-translation">This cannot be undone</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.warning.message" xml:space="preserve">
+				<source>The selected entries of this site will be deleted immediately. They have to be added to the index queue and indexed again afterwards.</source>
+			<target state="needs-translation">The selected entries of this site will be deleted immediately. They have to be added to the index queue and indexed again afterwards.</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.submit" xml:space="preserve">
+				<source>Clear index</source>
+			<target state="needs-translation">Clear index</target></trans-unit>
+      <trans-unit id="mod.solr.clearFullIndex.title" xml:space="preserve">
+				<source>Clear index of all sites</source>
+			<target state="needs-translation">Clear index of all sites</target></trans-unit>
+      <trans-unit id="mod.solr.clearFullIndex.intro" xml:space="preserve">
+				<source>Clearing needs two selections: the index queue configurations (step 1) and what should be cleared for them (step 2). Both are required. The selection is then cleared on every site listed under “Affected sites”, one site after another.</source>
+			<target state="needs-translation">Clearing needs two selections: the index queue configurations (step 1) and what should be cleared for them (step 2). Both are required. The selection is then cleared on every site listed under “Affected sites”, one site after another.</target></trans-unit>
+      <trans-unit id="mod.solr.clearFullIndex.step.configurations.help" xml:space="preserve">
+				<source>Required: select at least one configuration. The list combines the configurations of all sites, so not every site has to use each of them.</source>
+			<target state="needs-translation">Required: select at least one configuration. The list combines the configurations of all sites, so not every site has to use each of them.</target></trans-unit>
+      <trans-unit id="mod.solr.clearFullIndex.summary.ready.sites" xml:space="preserve">
+				<source>Sites affected: %s (all sites listed below)</source>
+			<target state="needs-translation">Sites affected: %s (all sites listed below)</target></trans-unit>
+      <trans-unit id="mod.solr.clearFullIndex.warning.message" xml:space="preserve">
+				<source>The selected entries of ALL listed sites will be deleted immediately. They have to be added to the index queue and indexed again afterwards.</source>
+			<target state="needs-translation">The selected entries of ALL listed sites will be deleted immediately. They have to be added to the index queue and indexed again afterwards.</target></trans-unit>
+      <trans-unit id="mod.solr.clearFullIndex.submit" xml:space="preserve">
+				<source>Clear index of all sites</source>
+			<target state="needs-translation">Clear index of all sites</target></trans-unit>
+      <trans-unit id="mod.solr.clearFullIndex.sites" xml:space="preserve">
+				<source>Affected sites</source>
+			<target state="needs-translation">Affected sites</target></trans-unit>
+      <trans-unit id="mod.solr.validation.error" xml:space="preserve">
+				<source>Error</source>
+			<target state="needs-translation">Error</target></trans-unit>
+      <trans-unit id="mod.solr.js.indexQueueModal.title" xml:space="preserve">
+				<source>Create Solr index queue</source>
+			<target state="needs-translation">Create Solr index queue</target></trans-unit>
+      <trans-unit id="mod.solr.js.indexQueueModal.description.allSites" xml:space="preserve">
+				<source>Select the index queue configurations to be initialized for all root pages. Configurations that are not enabled for a root page are skipped.</source>
+			<target state="needs-translation">Select the index queue configurations to be initialized for all root pages. Configurations that are not enabled for a root page are skipped.</target></trans-unit>
+      <trans-unit id="mod.solr.js.indexQueueModal.description.site" xml:space="preserve">
+				<source>Select the index queue configurations to be initialized for root page "%s" (UID %s).</source>
+			<target state="needs-translation">Select the index queue configurations to be initialized for root page "%s" (UID %s).</target></trans-unit>
+      <trans-unit id="mod.solr.js.indexQueueModal.configurations" xml:space="preserve">
+				<source>Index queue configurations</source>
+			<target state="needs-translation">Index queue configurations</target></trans-unit>
+      <trans-unit id="mod.solr.js.indexQueueModal.noSelection" xml:space="preserve">
+				<source>Please select at least one configuration.</source>
+			<target state="needs-translation">Please select at least one configuration.</target></trans-unit>
+      <trans-unit id="mod.solr.js.indexQueueModal.selectAll" xml:space="preserve">
+				<source>Select all</source>
+			<target state="needs-translation">Select all</target></trans-unit>
+      <trans-unit id="mod.solr.js.indexQueueModal.deselectAll" xml:space="preserve">
+				<source>Deselect all</source>
+			<target state="needs-translation">Deselect all</target></trans-unit>
+      <trans-unit id="mod.solr.js.indexQueueModal.noConfigurations" xml:space="preserve">
+				<source>No enabled index queue configurations found.</source>
+			<target state="needs-translation">No enabled index queue configurations found.</target></trans-unit>
+      <trans-unit id="mod.solr.js.indexQueueModal.button.cancel" xml:space="preserve">
+				<source>Cancel</source>
+			<target state="needs-translation">Cancel</target></trans-unit>
+      <trans-unit id="mod.solr.js.indexQueueModal.button.create" xml:space="preserve">
+				<source>Create index queue</source>
+			<target state="needs-translation">Create index queue</target></trans-unit>
+      <trans-unit id="mod.solr.js.status.created" xml:space="preserve">
+				<source>Created: %s</source>
+			<target state="needs-translation">Created: %s</target></trans-unit>
+      <trans-unit id="mod.solr.js.status.failed" xml:space="preserve">
+				<source>Failed: %s</source>
+			<target state="needs-translation">Failed: %s</target></trans-unit>
+      <trans-unit id="mod.solr.js.status.nothingToCreate" xml:space="preserve">
+				<source>No selected configuration enabled</source>
+			<target state="needs-translation">No selected configuration enabled</target></trans-unit>
+      <trans-unit id="mod.solr.js.notification.success.title" xml:space="preserve">
+				<source>Success</source>
+			<target state="needs-translation">Success</target></trans-unit>
+      <trans-unit id="mod.solr.js.notification.created.allSites" xml:space="preserve">
+				<source>The index queue has been created for all root pages.</source>
+			<target state="needs-translation">The index queue has been created for all root pages.</target></trans-unit>
+      <trans-unit id="mod.solr.js.notification.created.site" xml:space="preserve">
+				<source>The index queue has been created for root page "%s".</source>
+			<target state="needs-translation">The index queue has been created for root page "%s".</target></trans-unit>
+      <trans-unit id="mod.solr.js.notification.error.title" xml:space="preserve">
+				<source>Error</source>
+			<target state="needs-translation">Error</target></trans-unit>
+      <trans-unit id="mod.solr.js.notification.error.message" xml:space="preserve">
+				<source>The request for at least one root page failed. Please check the logs.</source>
+			<target state="needs-translation">The request for at least one root page failed. Please check the logs.</target></trans-unit>
+      <trans-unit id="mod.solr.js.clearFullIndex.selectionMissing" xml:space="preserve">
+				<source>Please select at least one index queue configuration and at least one entry to clear.</source>
+			<target state="needs-translation">Please select at least one index queue configuration and at least one entry to clear.</target></trans-unit>
+      <trans-unit id="mod.solr.js.clearFullIndex.status.running" xml:space="preserve">
+				<source>Clearing…</source>
+			<target state="needs-translation">Clearing…</target></trans-unit>
+      <trans-unit id="mod.solr.js.clearFullIndex.status.cleared" xml:space="preserve">
+				<source>Cleared</source>
+			<target state="needs-translation">Cleared</target></trans-unit>
+      <trans-unit id="mod.solr.js.clearFullIndex.status.failed" xml:space="preserve">
+				<source>Failed</source>
+			<target state="needs-translation">Failed</target></trans-unit>
+      <trans-unit id="mod.solr.js.clearFullIndex.notification.success" xml:space="preserve">
+				<source>The selected entries of all root pages have been cleared.</source>
+			<target state="needs-translation">The selected entries of all root pages have been cleared.</target></trans-unit>
+      <trans-unit id="mod.solr.js.clearFullIndex.notification.error" xml:space="preserve">
+				<source>Clearing root page %s failed: %s</source>
+			<target state="needs-translation">Clearing root page %s failed: %s</target></trans-unit>
       <trans-unit id="fileMetaData.title">
         <source>File metadata overview</source>
         <target state="needs-translation">File metadata overview</target>
@@ -212,6 +464,38 @@
       <trans-unit id="overview.empty.description">
         <source>Enable the tools you need in Admin Tools &gt; Settings &gt; Extension Configuration &gt; jwtools2.</source>
         <target state="needs-translation">Enable the tools you need in Admin Tools &gt; Settings &gt; Extension Configuration &gt; jwtools2.</target>
+      </trans-unit>
+      <trans-unit id="shortcut.displayName">
+        <source>%1$s - %2$s</source>
+        <target state="needs-translation">%1$s - %2$s</target>
+      </trans-unit>
+      <trans-unit id="shortcut.Tools.overview">
+        <source>Overview</source>
+        <target state="needs-translation">Overview</target>
+      </trans-unit>
+      <trans-unit id="shortcut.Solr.list">
+        <source>Solr: Overview</source>
+        <target state="needs-translation">Solr: Overview</target>
+      </trans-unit>
+      <trans-unit id="shortcut.Solr.show">
+        <source>Solr: Root page %1$s</source>
+        <target state="needs-translation">Solr: Root page %1$s</target>
+      </trans-unit>
+      <trans-unit id="shortcut.Solr.showIndexQueue">
+        <source>Solr: Index Queue "%2$s" of root page %1$s</source>
+        <target state="needs-translation">Solr: Index Queue "%2$s" of root page %1$s</target>
+      </trans-unit>
+      <trans-unit id="shortcut.Solr.showClearIndexForm">
+        <source>Solr: Clear index of root page %1$s</source>
+        <target state="needs-translation">Solr: Clear index of root page %1$s</target>
+      </trans-unit>
+      <trans-unit id="shortcut.Solr.showClearFullIndexForm">
+        <source>Solr: Clear full index</source>
+        <target state="needs-translation">Solr: Clear full index</target>
+      </trans-unit>
+      <trans-unit id="shortcut.FileMetaData.list">
+        <source>File metadata overview</source>
+        <target state="needs-translation">File metadata overview</target>
       </trans-unit>
     </body>
   </file>
