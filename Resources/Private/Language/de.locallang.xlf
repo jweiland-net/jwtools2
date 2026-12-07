@@ -163,17 +163,69 @@
 				<source>Site: %s (UID %s)</source>
 				<target>Seite: %s (UID %s)</target>
 			</trans-unit>
-			<trans-unit id="mod.solr.clearIndex.configurationNames" xml:space="preserve" approved="yes">
-				<source>Index queue configurations</source>
-				<target>Index-Queue-Konfigurationen</target>
+			<trans-unit id="mod.solr.clearIndex.intro" xml:space="preserve" approved="yes">
+				<source>Clearing needs two selections: the index queue configurations (step 1) and what should be cleared for them (step 2). Both are required.</source>
+				<target>Zum Leeren sind zwei Angaben nötig: die Index-Queue-Konfigurationen (Schritt 1) und was für diese geleert werden soll (Schritt 2). Beide sind erforderlich.</target>
 			</trans-unit>
-			<trans-unit id="mod.solr.clearIndex.configurationNames.description" xml:space="preserve" approved="yes">
-				<source>Only entries of the selected configurations will be removed.</source>
-				<target>Es werden nur Einträge der ausgewählten Konfigurationen entfernt.</target>
+			<trans-unit id="mod.solr.clearIndex.connector" xml:space="preserve" approved="yes">
+				<source>and</source>
+				<target>und</target>
 			</trans-unit>
-			<trans-unit id="mod.solr.clearIndex.targets" xml:space="preserve" approved="yes">
-				<source>What should be cleared?</source>
-				<target>Was soll geleert werden?</target>
+			<trans-unit id="mod.solr.clearIndex.step" xml:space="preserve" approved="yes">
+				<source>Step %s:</source>
+				<target>Schritt %s:</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearIndex.step.configurations.title" xml:space="preserve" approved="yes">
+				<source>Select configurations</source>
+				<target>Konfigurationen auswählen</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearIndex.step.configurations.help" xml:space="preserve" approved="yes">
+				<source>Required: select at least one configuration. Only entries of the selected configurations will be removed.</source>
+				<target>Erforderlich: Wählen Sie mindestens eine Konfiguration aus. Es werden nur Einträge der ausgewählten Konfigurationen entfernt.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearIndex.step.configurations.error" xml:space="preserve" approved="yes">
+				<source>Please select at least one index queue configuration.</source>
+				<target>Bitte wählen Sie mindestens eine Index-Queue-Konfiguration aus.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearIndex.step.targets.title" xml:space="preserve" approved="yes">
+				<source>Select what to clear</source>
+				<target>Auswählen, was geleert wird</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearIndex.step.targets.help" xml:space="preserve" approved="yes">
+				<source>Required: select at least one entry. It will be cleared for each configuration selected in step 1.</source>
+				<target>Erforderlich: Wählen Sie mindestens einen Eintrag aus. Er wird für jede in Schritt 1 ausgewählte Konfiguration geleert.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearIndex.step.targets.error" xml:space="preserve" approved="yes">
+				<source>Please select at least one entry that should be cleared.</source>
+				<target>Bitte wählen Sie mindestens einen Eintrag aus, der geleert werden soll.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearIndex.step.review.title" xml:space="preserve" approved="yes">
+				<source>Review and clear</source>
+				<target>Prüfen und leeren</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearIndex.summary.incomplete.title" xml:space="preserve" approved="yes">
+				<source>Selection incomplete</source>
+				<target>Auswahl unvollständig</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearIndex.summary.incomplete.empty" xml:space="preserve" approved="yes">
+				<source>Select at least one configuration in step 1 and at least one entry in step 2.</source>
+				<target>Wählen Sie mindestens eine Konfiguration in Schritt 1 und mindestens einen Eintrag in Schritt 2 aus.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearIndex.summary.incomplete.missingTargets" xml:space="preserve" approved="yes">
+				<source>Configurations are selected. Now select in step 2 what should be cleared.</source>
+				<target>Konfigurationen sind ausgewählt. Wählen Sie nun in Schritt 2 aus, was geleert werden soll.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearIndex.summary.incomplete.missingConfigurations" xml:space="preserve" approved="yes">
+				<source>Entries to clear are selected. Now select at least one configuration in step 1.</source>
+				<target>Zu leerende Einträge sind ausgewählt. Wählen Sie nun in Schritt 1 mindestens eine Konfiguration aus.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearIndex.summary.ready.title" xml:space="preserve" approved="yes">
+				<source>The following will be cleared</source>
+				<target>Folgendes wird geleert</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearIndex.summary.ready.configurations" xml:space="preserve" approved="yes">
+				<source>for each of these configurations:</source>
+				<target>für jede dieser Konfigurationen:</target>
 			</trans-unit>
 			<trans-unit id="mod.solr.clearIndex.target.item" xml:space="preserve" approved="yes">
 				<source>Local Solr table tx_solr_indexqueue_item</source>
@@ -203,9 +255,17 @@
 				<source>Clear index of all sites</source>
 				<target>Index aller Seiten leeren</target>
 			</trans-unit>
-			<trans-unit id="mod.solr.clearFullIndex.configurationNames.description" xml:space="preserve" approved="yes">
-				<source>This is a merged list of the configuration names of all sites.</source>
-				<target>Zusammengeführte Liste der Konfigurationsnamen aller Seiten.</target>
+			<trans-unit id="mod.solr.clearFullIndex.intro" xml:space="preserve" approved="yes">
+				<source>Clearing needs two selections: the index queue configurations (step 1) and what should be cleared for them (step 2). Both are required. The selection is then cleared on every site listed under “Affected sites”, one site after another.</source>
+				<target>Zum Leeren sind zwei Angaben nötig: die Index-Queue-Konfigurationen (Schritt 1) und was für diese geleert werden soll (Schritt 2). Beide sind erforderlich. Die Auswahl wird anschließend auf jeder unter „Betroffene Seiten“ aufgeführten Seite geleert, eine Seite nach der anderen.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearFullIndex.step.configurations.help" xml:space="preserve" approved="yes">
+				<source>Required: select at least one configuration. The list combines the configurations of all sites, so not every site has to use each of them.</source>
+				<target>Erforderlich: Wählen Sie mindestens eine Konfiguration aus. Die Liste fasst die Konfigurationen aller Seiten zusammen, daher muss nicht jede Seite jede davon verwenden.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearFullIndex.summary.ready.sites" xml:space="preserve" approved="yes">
+				<source>Sites affected: %s (all sites listed below)</source>
+				<target>Betroffene Seiten: %s (alle unten aufgeführten Seiten)</target>
 			</trans-unit>
 			<trans-unit id="mod.solr.clearFullIndex.warning.message" xml:space="preserve" approved="yes">
 				<source>The selected entries of ALL listed sites will be deleted immediately. They have to be added to the index queue and indexed again afterwards.</source>
@@ -294,6 +354,30 @@
 			<trans-unit id="mod.solr.js.notification.error.message" xml:space="preserve" approved="yes">
 				<source>The request for at least one root page failed. Please check the logs.</source>
 				<target>Die Anfrage für mindestens eine Root-Seite ist fehlgeschlagen. Bitte prüfen Sie die Logs.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.clearFullIndex.selectionMissing" xml:space="preserve" approved="yes">
+				<source>Please select at least one index queue configuration and at least one entry to clear.</source>
+				<target>Bitte wählen Sie mindestens eine Index-Queue-Konfiguration und mindestens einen zu leerenden Eintrag aus.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.clearFullIndex.status.running" xml:space="preserve" approved="yes">
+				<source>Clearing…</source>
+				<target>Wird geleert…</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.clearFullIndex.status.cleared" xml:space="preserve" approved="yes">
+				<source>Cleared</source>
+				<target>Geleert</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.clearFullIndex.status.failed" xml:space="preserve" approved="yes">
+				<source>Failed</source>
+				<target>Fehlgeschlagen</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.clearFullIndex.notification.success" xml:space="preserve" approved="yes">
+				<source>The selected entries of all root pages have been cleared.</source>
+				<target>Die ausgewählten Einträge aller Root-Seiten wurden geleert.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.clearFullIndex.notification.error" xml:space="preserve" approved="yes">
+				<source>Clearing root page %s failed: %s</source>
+				<target>Das Leeren der Root-Seite %s ist fehlgeschlagen: %s</target>
 			</trans-unit>
 
 			<trans-unit id="fileMetaData.title">

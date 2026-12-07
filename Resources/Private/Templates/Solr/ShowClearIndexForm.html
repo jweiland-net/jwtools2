@@ -12,43 +12,134 @@
     <p class="lead">
         <f:translate key="mod.solr.clearIndex.site" arguments="{0: site.rootPageRecord.title, 1: site.rootPageRecord.uid}"/>
     </p>
+    <p class="mb-4">{f:translate(key: 'mod.solr.clearIndex.intro')}</p>
 
-    <f:form action="clearIndex">
+    <f:form action="clearIndex" id="clearIndexForm" additionalAttributes="{data-clear-index-form: 'single'}">
         <f:form.hidden name="rootPageUid" value="{site.rootPageRecord.uid}"/>
 
-        <fieldset class="mb-4">
-            <legend class="h2">{f:translate(key: 'mod.solr.clearIndex.configurationNames')}</legend>
-            <p>{f:translate(key: 'mod.solr.clearIndex.configurationNames.description')}</p>
-            <f:render section="validationResults" arguments="{field: 'configurationNames'}"/>
-            <f:for each="{enabledConfigurationNames}" as="enabledConfigurationName">
-                <div class="form-check">
-                    <f:form.checkbox id="configurationName-{enabledConfigurationName}"
-                                     class="form-check-input"
-                                     name="configurationNames"
-                                     multiple="1"
-                                     value="{enabledConfigurationName}"/>
-                    <label class="form-check-label" for="configurationName-{enabledConfigurationName}">
-                        {enabledConfigurationName}
-                    </label>
-                </div>
-            </f:for>
-        </fieldset>
+        <div class="row g-3 mb-3">
+            <div class="col-12 col-lg">
+                <f:render section="step"
+                          arguments="{number: 1, field: 'configurationNames', group: 'configurations', key: 'configurations'}"
+                          contentAs="choices">
+                    <f:for each="{enabledConfigurationNames}" as="enabledConfigurationName">
+                        <div class="form-check">
+                            <f:form.checkbox id="configurationName-{enabledConfigurationName}"
+                                             class="form-check-input"
+                                             name="configurationNames"
+                                             multiple="1"
+                                             value="{enabledConfigurationName}"/>
+                            <label class="form-check-label" for="configurationName-{enabledConfigurationName}">
+                                {enabledConfigurationName}
+                            </label>
+                        </div>
+                    </f:for>
+                </f:render>
+            </div>
 
-        <fieldset class="mb-4">
-            <legend class="h2">{f:translate(key: 'mod.solr.clearIndex.targets')}</legend>
-            <f:render section="validationResults" arguments="{field: 'clear'}"/>
-            <f:render section="clearTargets"/>
-        </fieldset>
+            <div class="col-12 col-lg-auto d-flex align-items-center justify-content-center">
+                <span class="badge badge-primary text-uppercase">{f:translate(key: 'mod.solr.clearIndex.connector')}</span>
+            </div>
 
-        <f:be.infobox title="{f:translate(key: 'mod.solr.clearIndex.warning.title')}" state="1">
-            {f:translate(key: 'mod.solr.clearIndex.warning.message')}
-        </f:be.infobox>
+            <div class="col-12 col-lg">
+                <f:render section="step"
+                          arguments="{number: 2, field: 'clear', group: 'targets', key: 'targets'}"
+                          contentAs="choices">
+                    <f:render section="clearTargets"/>
+                </f:render>
+            </div>
+        </div>
 
-        <f:form.button type="submit" class="btn btn-danger">
-            <c:icon identifier="actions-delete"/>
-            {f:translate(key: 'mod.solr.clearIndex.submit')}
-        </f:form.button>
+        <div class="card mb-0">
+            <div class="card-body">
+                <h2 class="h3 d-flex align-items-center gap-2 mb-3">
+                    <span class="badge badge-primary rounded-pill" aria-hidden="true">3</span>
+                    <span class="visually-hidden">{f:translate(key: 'mod.solr.clearIndex.step', arguments: {0: 3})}</span>
+                    {f:translate(key: 'mod.solr.clearIndex.step.review.title')}
+                </h2>
+
+                <f:render section="summary"/>
+
+                <f:be.infobox title="{f:translate(key: 'mod.solr.clearIndex.warning.title')}" state="1">
+                    {f:translate(key: 'mod.solr.clearIndex.warning.message')}
+                </f:be.infobox>
+
+                <f:form.button type="submit"
+                               id="clearIndexSubmit"
+                               class="btn btn-danger"
+                               additionalAttributes="{aria-describedby: 'clearIndexSummary', data-clear-index-role: 'submit'}">
+                    <c:icon identifier="actions-delete"/>
+                    {f:translate(key: 'mod.solr.clearIndex.submit')}
+                </f:form.button>
+            </div>
+        </div>
     </f:form>
+</f:section>
+
+<f:comment>
+    One step card. The "choices" variable contains the already rendered checkboxes.
+    Server-side validation errors of the given field mark the card and show a callout.
+</f:comment>
+<f:section name="step">
+    <f:form.validationResults for="{field}">
+        <div class="card h-100 mb-0{f:if(condition: validationResults.flattenedErrors, then: ' border-danger')}">
+            <fieldset class="card-body"
+                      data-clear-index-group="{group}"
+                      aria-describedby="{group}Help">
+                <legend class="mb-2">
+                    <h2 class="h3 d-flex align-items-center gap-2 mb-0">
+                        <span class="badge badge-primary rounded-pill" aria-hidden="true">{number}</span>
+                        <span class="visually-hidden">{f:translate(key: 'mod.solr.clearIndex.step', arguments: {0: number})}</span>
+                        {f:translate(key: 'mod.solr.clearIndex.step.{key}.title')}
+                    </h2>
+                </legend>
+                <p class="form-text mt-0 mb-3" id="{group}Help">
+                    {f:translate(key: 'mod.solr.clearIndex.step.{key}.help')}
+                </p>
+                <f:if condition="{validationResults.flattenedErrors}">
+                    <f:be.infobox title="{f:translate(key: 'mod.solr.validation.error')}" state="2">
+                        {f:translate(key: 'mod.solr.clearIndex.step.{key}.error')}
+                    </f:be.infobox>
+                </f:if>
+                {choices -> f:format.raw()}
+            </fieldset>
+        </div>
+    </f:form.validationResults>
+</f:section>
+
+<f:comment>
+    Live summary, filled by @jweiland/jwtools2/clear-index-form.js.
+    Stays hidden without JavaScript; the server-side validation is the fallback then.
+</f:comment>
+<f:section name="summary">
+    <div id="clearIndexSummary" class="mb-3" data-clear-index-role="summary" aria-live="polite" hidden>
+        <div class="callout callout-info callout-sm" data-clear-index-state="incomplete">
+            <div class="callout-content">
+                <div class="callout-title">{f:translate(key: 'mod.solr.clearIndex.summary.incomplete.title')}</div>
+                <div class="callout-body">
+                    <p class="mb-0" data-clear-index-hint="empty">
+                        {f:translate(key: 'mod.solr.clearIndex.summary.incomplete.empty')}
+                    </p>
+                    <p class="mb-0" data-clear-index-hint="missingTargets" hidden>
+                        {f:translate(key: 'mod.solr.clearIndex.summary.incomplete.missingTargets')}
+                    </p>
+                    <p class="mb-0" data-clear-index-hint="missingConfigurations" hidden>
+                        {f:translate(key: 'mod.solr.clearIndex.summary.incomplete.missingConfigurations')}
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="callout callout-default callout-sm" data-clear-index-state="ready" hidden>
+            <div class="callout-content">
+                <div class="callout-title">{f:translate(key: 'mod.solr.clearIndex.summary.ready.title')}</div>
+                <div class="callout-body">
+                    <ul class="mb-2" data-clear-index-summary="targets"></ul>
+                    <p class="mb-1">{f:translate(key: 'mod.solr.clearIndex.summary.ready.configurations')}</p>
+                    <div class="d-flex flex-wrap gap-1" data-clear-index-summary="configurations"></div>
+                </div>
+            </div>
+        </div>
+    </div>
 </f:section>
 
 <f:section name="clearTargets">
@@ -70,15 +161,5 @@
             {f:translate(key: 'mod.solr.clearIndex.target.solr')}
         </label>
     </div>
-</f:section>
-
-<f:section name="validationResults">
-    <f:form.validationResults for="{field}">
-        <f:if condition="{validationResults.flattenedErrors}">
-            <f:for each="{validationResults.errors}" as="error">
-                <f:be.infobox title="{f:translate(key: 'mod.solr.validation.error')}" message="{error.message}" state="2"/>
-            </f:for>
-        </f:if>
-    </f:form.validationResults>
 </f:section>
 </html>

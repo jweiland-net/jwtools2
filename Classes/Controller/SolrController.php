@@ -27,7 +27,6 @@ use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
-use TYPO3\CMS\Core\Utility\ArrayUtility;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Annotation as Extbase;
 use TYPO3Fluid\Fluid\View\TemplateAwareViewInterface;
@@ -67,6 +66,20 @@ class SolrController extends AbstractController
             'indexOneRecord' => 'showIndexQueue',
             'clearIndex' => 'showClearIndexForm',
         ];
+    }
+
+    /**
+     * The clear index form renders its own validation errors next to the
+     * affected step. Suppress the generic Extbase error message there.
+     */
+    #[\Override]
+    protected function getErrorFlashMessage(): bool|string
+    {
+        if ($this->actionMethodName === 'clearIndexAction') {
+            return false;
+        }
+
+        return parent::getErrorFlashMessage();
     }
 
     public function listAction(): ResponseInterface
@@ -204,13 +217,7 @@ class SolrController extends AbstractController
     public function showClearIndexFormAction(int $rootPageUid): ResponseInterface
     {
         $site = $this->solrRepository->findByRootPage($rootPageUid);
-        if ($site instanceof Site) {
-            $this->moduleTemplate->assign('site', $site);
-            $this->moduleTemplate->assign(
-                'enabledConfigurationNames',
-                $site->getSolrConfiguration()->getEnabledIndexQueueConfigurationNames(),
-            );
-        } else {
+        if (!$site instanceof Site) {
             $this->addFlashMessage(
                 $rootPageUid . ' is no valid RootPage UID',
                 'Invalid RootPage UID',
@@ -218,6 +225,15 @@ class SolrController extends AbstractController
             );
             return $this->redirect('list');
         }
+
+        // Live summary and submit guard. The NotEmpty validation of
+        // clearIndexAction() stays as server-side fallback.
+        $this->pageRenderer->loadJavaScriptModule('@jweiland/jwtools2/clear-index-form.js');
+        $this->moduleTemplate->assign('site', $site);
+        $this->moduleTemplate->assign(
+            'enabledConfigurationNames',
+            $site->getSolrConfiguration()->getEnabledIndexQueueConfigurationNames(),
+        );
 
         return $this->moduleTemplate->renderResponse('Solr/ShowClearIndexForm');
     }
@@ -255,18 +271,17 @@ class SolrController extends AbstractController
      */
     public function showClearFullIndexFormAction(): ResponseInterface
     {
+        // Selection guard with live summary, plus the sequential clearing per root page
+        $this->pageRenderer->loadJavaScriptModule('@jweiland/jwtools2/clear-index-form.js');
         $this->pageRenderer->loadJavaScriptModule('@jweiland/jwtools2/clear-full-index.js');
-        $configurationNamesOfAllSites = [];
-        $sites = $this->solrRepository->findAllAvailableSites();
-        foreach ($sites as $site) {
-            ArrayUtility::mergeRecursiveWithOverrule(
-                $configurationNamesOfAllSites,
-                $site->getSolrConfiguration()->getEnabledIndexQueueConfigurationNames(),
-            );
-        }
+        $this->pageRenderer->addInlineLanguageLabelFile(
+            'EXT:jwtools2/Resources/Private/Language/locallang.xlf',
+            'mod.solr.js.',
+        );
+        $sites = $this->sortSitesByRootPageUid($this->solrRepository->findAllAvailableSites());
 
         $this->moduleTemplate->assign('sites', $sites);
-        $this->moduleTemplate->assign('configurationNamesOfAllSites', $configurationNamesOfAllSites);
+        $this->moduleTemplate->assign('configurationNamesOfAllSites', $this->getEnabledConfigurationNamesOfSites($sites));
 
         return $this->moduleTemplate->renderResponse('Solr/ShowClearFullIndexForm');
     }
