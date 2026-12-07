@@ -10,6 +10,31 @@ ChangeLog
 ..  contents::
     :local:
 
+Version 8.3.0
+=============
+
+*   [FEATURE] Select the index queue configurations in a modal (all
+    preselected) before creating index queue entries. Nothing is created if
+    no configuration is selected
+*   [FEATURE] Create index queue entries for a single root page via a new
+    button next to each root page
+*   [FEATURE] Skip root pages without a usable Solr configuration, mark them
+    with a badge and continue with the next root page instead of aborting
+*   [TASK] Show enabled tools as cards with a short description in the
+    overview of the backend module
+*   [TASK] Add the shortcut button ("Create bookmark / Copy URL") to all views
+    of the backend module
+*   [TASK] Polish the Solr views of the backend module: root pages sorted by
+    UID, smaller buttons and TYPO3 backend styling
+*   [TASK] Load root pages and index queue configurations much faster and with
+    less memory to avoid timeouts on installations with many sites
+*   [TASK] Test against PHP 8.2 and 8.5 in CI
+*   [BUGFIX] Repair "Clear full index", which was broken since the ES6
+    migration: requests are sent one after another again and multiple
+    selections are submitted correctly
+*   [BUGFIX] Clarify the clear index forms with numbered steps, a live summary
+    and a button that is disabled until both selections are made
+
 Version 8.2.3
 =============
 
