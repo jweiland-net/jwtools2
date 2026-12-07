@@ -177,6 +177,42 @@
         <source>Page %s of %s</source>
         <target>crwdns418875:0%scrwdnd418875:0%scrwdne418875:0</target>
       </trans-unit>
+      <trans-unit id="overview.title">
+        <source>Enabled tools</source>
+        <target>crwdns421901:0crwdne421901:0</target>
+      </trans-unit>
+      <trans-unit id="overview.description">
+        <source>Pick a tool to get started. Tools can be enabled or disabled in the extension configuration of jwtools2.</source>
+        <target>crwdns421903:0crwdne421903:0</target>
+      </trans-unit>
+      <trans-unit id="overview.open">
+        <source>Open</source>
+        <target>crwdns421905:0crwdne421905:0</target>
+      </trans-unit>
+      <trans-unit id="overview.solr.title">
+        <source>Solr</source>
+        <target>crwdns421907:0crwdne421907:0</target>
+      </trans-unit>
+      <trans-unit id="overview.solr.subtitle">
+        <source>Search index maintenance</source>
+        <target>crwdns421909:0crwdne421909:0</target>
+      </trans-unit>
+      <trans-unit id="overview.solr.description">
+        <source>Shows all root pages with a Solr configuration and the state of their Index Queue. Re-index single records, rebuild the Index Queue for all sites or clear the index of a site or core completely.</source>
+        <target>crwdns421911:0crwdne421911:0</target>
+      </trans-unit>
+      <trans-unit id="overview.fileMetaData.subtitle">
+        <source>Images and their metadata</source>
+        <target>crwdns421913:0crwdne421913:0</target>
+      </trans-unit>
+      <trans-unit id="overview.empty.title">
+        <source>No tools enabled</source>
+        <target>crwdns421915:0crwdne421915:0</target>
+      </trans-unit>
+      <trans-unit id="overview.empty.description">
+        <source>Enable the tools you need in Admin Tools &gt; Settings &gt; Extension Configuration &gt; jwtools2.</source>
+        <target>crwdns421917:0crwdne421917:0</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
