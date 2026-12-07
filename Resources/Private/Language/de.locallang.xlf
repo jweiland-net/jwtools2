@@ -188,6 +188,43 @@
 				<source>Page %s of %s</source>
 				<target>Seite %s von %s</target>
 			</trans-unit>
+
+			<trans-unit id="overview.title">
+				<source>Enabled tools</source>
+				<target>Aktivierte Werkzeuge</target>
+			</trans-unit>
+			<trans-unit id="overview.description">
+				<source>Pick a tool to get started. Tools can be enabled or disabled in the extension configuration of jwtools2.</source>
+				<target>Wähle ein Werkzeug aus. Weitere Werkzeuge aktivierst oder deaktivierst Du in der Extension-Konfiguration von jwtools2.</target>
+			</trans-unit>
+			<trans-unit id="overview.open">
+				<source>Open</source>
+				<target>Öffnen</target>
+			</trans-unit>
+			<trans-unit id="overview.solr.title">
+				<source>Solr</source>
+				<target>Solr</target>
+			</trans-unit>
+			<trans-unit id="overview.solr.subtitle">
+				<source>Search index maintenance</source>
+				<target>Pflege des Suchindex</target>
+			</trans-unit>
+			<trans-unit id="overview.solr.description">
+				<source>Shows all root pages with a Solr configuration and the state of their Index Queue. Re-index single records, rebuild the Index Queue for all sites or clear the index of a site or core completely.</source>
+				<target>Zeigt alle Root-Seiten mit Solr-Konfiguration und den Zustand ihrer Index Queue. Hier indexierst Du einzelne Datensätze neu, baust die Index Queue für alle Seiten auf oder leerst den Index einer Seite bzw. eines Cores komplett.</target>
+			</trans-unit>
+			<trans-unit id="overview.fileMetaData.subtitle">
+				<source>Images and their metadata</source>
+				<target>Bilder und ihre Metadaten</target>
+			</trans-unit>
+			<trans-unit id="overview.empty.title">
+				<source>No tools enabled</source>
+				<target>Keine Werkzeuge aktiviert</target>
+			</trans-unit>
+			<trans-unit id="overview.empty.description">
+				<source>Enable the tools you need in Admin Tools &gt; Settings &gt; Extension Configuration &gt; jwtools2.</source>
+				<target>Aktiviere die benötigten Werkzeuge unter Admin Tools &gt; Settings &gt; Extension Configuration &gt; jwtools2.</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>
