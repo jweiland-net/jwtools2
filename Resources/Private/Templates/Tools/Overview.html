@@ -1,21 +1,65 @@
 <html lang="en"
+      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
       xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
       data-namespace-typo3-fluid="true">
 
 <f:layout name="Module" />
 
 <f:section name="Content">
-		<h1>Enabled Modules <small>Please check Extension Configuration of jwtools2, if you miss some modules here</small></h1>
-        <br/>
-		<div class="list-group">
-			<f:if condition="{extConf.solrEnable}">
-				<f:link.action action="list" controller="Solr" class="list-group-item">Solr</f:link.action>
-			</f:if>
-			<f:if condition="{extConf.enableFileMetaDataOverviewModule}">
-				<f:link.action action="list" controller="FileMetaData" class="list-group-item">
-					{f:translate(key: 'fileMetaData.title')}
-				</f:link.action>
-			</f:if>
-		</div>
+    <h1>{f:translate(key: 'overview.title')}</h1>
+    <p class="text-body-secondary">{f:translate(key: 'overview.description')}</p>
+
+    <f:if condition="{extConf.solrEnable} || {extConf.enableFileMetaDataOverviewModule}">
+        <f:then>
+            <div class="card-container">
+                <f:if condition="{extConf.solrEnable}">
+                    <f:render section="Card" arguments="{
+                        icon: 'actions-search',
+                        title: 'overview.solr.title',
+                        subtitle: 'overview.solr.subtitle',
+                        description: 'overview.solr.description',
+                        controller: 'Solr'
+                    }" />
+                </f:if>
+                <f:if condition="{extConf.enableFileMetaDataOverviewModule}">
+                    <f:render section="Card" arguments="{
+                        icon: 'mimetypes-media-image',
+                        title: 'fileMetaData.title',
+                        subtitle: 'overview.fileMetaData.subtitle',
+                        description: 'fileMetaData.description',
+                        controller: 'FileMetaData'
+                    }" />
+                </f:if>
+            </div>
+        </f:then>
+        <f:else>
+            <f:be.infobox title="{f:translate(key: 'overview.empty.title')}" state="-1">
+                {f:translate(key: 'overview.empty.description')}
+            </f:be.infobox>
+        </f:else>
+    </f:if>
+</f:section>
+
+<f:section name="Card">
+    <div class="card card-size-medium">
+        <div class="card-header">
+            <div class="card-icon">
+                <core:icon identifier="{icon}" size="large" />
+            </div>
+            <div class="card-header-body">
+                <h2 class="card-title">{f:translate(key: title)}</h2>
+                <span class="card-subtitle">{f:translate(key: subtitle)}</span>
+            </div>
+        </div>
+        <div class="card-body">
+            <p class="card-text">{f:translate(key: description)}</p>
+        </div>
+        <div class="card-footer">
+            <f:link.action action="list" controller="{controller}" class="btn btn-default">
+                <core:icon identifier="actions-arrow-right" size="small" />
+                {f:translate(key: 'overview.open')}
+            </f:link.action>
+        </div>
+    </div>
 </f:section>
 </html>
