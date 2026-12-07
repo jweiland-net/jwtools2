@@ -199,8 +199,8 @@
 				<source>Required: select at least one configuration. The list combines the configurations of all sites, so not every site has to use each of them.</source>
 			<target>crwdns422095:0crwdne422095:0</target></trans-unit>
       <trans-unit id="mod.solr.clearFullIndex.summary.ready.sites" xml:space="preserve">
-				<source>Sites affected: %s (all sites listed below)</source>
-			<target>crwdns422097:0%scrwdne422097:0</target></trans-unit>
+				<source>Sites affected: %s (all sites listed below, root pages without usable Solr configuration are skipped)</source>
+			<target>crwdns422115:0%scrwdne422115:0</target></trans-unit>
       <trans-unit id="mod.solr.clearFullIndex.warning.message" xml:space="preserve">
 				<source>The selected entries of ALL listed sites will be deleted immediately. They have to be added to the index queue and indexed again afterwards.</source>
 			<target>crwdns422001:0crwdne422001:0</target></trans-unit>
@@ -213,6 +213,24 @@
       <trans-unit id="mod.solr.validation.error" xml:space="preserve">
 				<source>Error</source>
 			<target>crwdns422007:0crwdne422007:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearFullIndex.configurations.loading" xml:space="preserve">
+				<source>Loading the index queue configurations of all root pages…</source>
+			<target>crwdns422117:0crwdne422117:0</target></trans-unit>
+      <trans-unit id="mod.solr.skipReason.pageNotFound" xml:space="preserve">
+				<source>root page not found</source>
+			<target>crwdns422119:0crwdne422119:0</target></trans-unit>
+      <trans-unit id="mod.solr.skipReason.noSiteRoot" xml:space="preserve">
+				<source>page is not marked as site root</source>
+			<target>crwdns422121:0crwdne422121:0</target></trans-unit>
+      <trans-unit id="mod.solr.skipReason.noSolrSite" xml:space="preserve">
+				<source>no Solr site available</source>
+			<target>crwdns422123:0crwdne422123:0</target></trans-unit>
+      <trans-unit id="mod.solr.skipReason.solrDisabled" xml:space="preserve">
+				<source>no Solr configuration</source>
+			<target>crwdns422125:0crwdne422125:0</target></trans-unit>
+      <trans-unit id="mod.solr.skipReason.noIndexConfiguration" xml:space="preserve">
+				<source>no enabled index queue configuration</source>
+			<target>crwdns422127:0crwdne422127:0</target></trans-unit>
       <trans-unit id="mod.solr.js.indexQueueModal.title" xml:space="preserve">
 				<source>Create Solr index queue</source>
 			<target>crwdns422009:0crwdne422009:0</target></trans-unit>
@@ -285,6 +303,39 @@
       <trans-unit id="mod.solr.js.clearFullIndex.notification.error" xml:space="preserve">
 				<source>Clearing root page %s failed: %s</source>
 			<target>crwdns422109:0%scrwdnd422109:0%scrwdne422109:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.status.skipped" xml:space="preserve">
+				<source>Skipped: %s</source>
+			<target>crwdns422129:0%scrwdne422129:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.status.error" xml:space="preserve">
+				<source>Error</source>
+			<target>crwdns422131:0crwdne422131:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.notification.counts" xml:space="preserve">
+				<source>%s done, %s skipped.</source>
+			<target>crwdns422133:0%scrwdnd422133:0%scrwdne422133:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.notification.countsWithErrors" xml:space="preserve">
+				<source>%s done, %s skipped, %s failed.</source>
+			<target>crwdns422135:0%scrwdnd422135:0%scrwdnd422135:0%scrwdne422135:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.notification.progress.updated" xml:space="preserve">
+				<source>The Solr progress has been updated for all root pages.</source>
+			<target>crwdns422137:0crwdne422137:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.notification.warning.title" xml:space="preserve">
+				<source>Finished with errors</source>
+			<target>crwdns422139:0crwdne422139:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.notification.skipped.title" xml:space="preserve">
+				<source>Skipped</source>
+			<target>crwdns422141:0crwdne422141:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.notification.skipped.site" xml:space="preserve">
+				<source>Root page "%s" was skipped: %s</source>
+			<target>crwdns422143:0%scrwdnd422143:0%scrwdne422143:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.notification.error.rootPage" xml:space="preserve">
+				<source>Processing root page %s failed: %s</source>
+			<target>crwdns422145:0%scrwdnd422145:0%scrwdne422145:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.configurationNames.loading" xml:space="preserve">
+				<source>Loading configurations… %s/%s</source>
+			<target>crwdns422147:0%scrwdnd422147:0%scrwdne422147:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.configurationNames.error" xml:space="preserve">
+				<source>The index queue configurations could not be loaded: %s</source>
+			<target>crwdns422149:0%scrwdne422149:0</target></trans-unit>
       <trans-unit id="fileMetaData.title">
         <source>File metadata overview</source>
         <target>crwdns418805:0crwdne418805:0</target>
