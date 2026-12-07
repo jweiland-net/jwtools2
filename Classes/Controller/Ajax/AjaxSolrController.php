@@ -29,44 +29,56 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  */
 class AjaxSolrController
 {
+    private const CLEAR_TARGETS = ['clearItem', 'clearFile', 'clearSolr'];
+
     /**
-     * @throws \JsonException
+     * Clears the selected targets for each selected configuration of one site.
+     *
+     * Always answers with JSON. Empty configuration names are filtered out
+     * strictly, because SolrService treats an empty type as "everything".
      */
     public function clearIndexAction(ServerRequest $request): ResponseInterface
     {
-        $response = new Response();
-        $moduleData = $request->getParsedBody();
-        $rootPageUid = $this->getRootPageUidFromRequest($request);
-        $configurationNames = [];
-        if (array_key_exists('configurationNames', $moduleData)) {
-            $configurationNames = (array)$moduleData['configurationNames'];
+        $configurationNames = $this->getConfigurationNamesFromRequest($request);
+        $clearTargets = $this->getClearTargetsFromRequest($request);
+        if ($configurationNames === [] || $clearTargets === []) {
+            return $this->createErrorResponse(
+                'Please select at least one index queue configuration and at least one entry to clear.',
+            );
         }
 
-        $clear = [];
-        if (array_key_exists('clear', $moduleData)) {
-            $clear = (array)$moduleData['clear'];
+        $site = $this->getSolrSiteFromRequest($request);
+        if (!$site instanceof Site) {
+            return $this->createErrorResponse('No Solr site found for the given root page UID.');
         }
 
-        if ($rootPageUid !== 0 && $configurationNames !== [] && $clear !== []) {
-            /** @var SolrService $solrService */
+        try {
             $solrService = GeneralUtility::makeInstance(SolrService::class);
-
-            $site = $this->getSolrSiteFromRequest($request);
-
-            if ($site instanceof Site) {
-                foreach ($configurationNames as $configurationName) {
-                    $solrService->clearIndexByType($site, $clear, $configurationName);
-                }
-
-                $response->getBody()->write(
-                    json_encode([
-                        'success' => 1,
-                    ], JSON_THROW_ON_ERROR),
-                );
+            foreach ($configurationNames as $configurationName) {
+                $solrService->clearIndexByType($site, $clearTargets, $configurationName);
             }
+        } catch (\Throwable $exception) {
+            return $this->createErrorResponse($exception->getMessage());
         }
 
-        return $response;
+        return new JsonResponse([
+            'success' => 1,
+            'rootPageUid' => $site->getRootPageId(),
+        ]);
+    }
+
+    /**
+     * @return string[]
+     */
+    private function getClearTargetsFromRequest(ServerRequest $request): array
+    {
+        $parsedBody = $request->getParsedBody();
+        $clearTargets = is_array($parsedBody) ? ($parsedBody['clear'] ?? []) : [];
+        if (!is_array($clearTargets)) {
+            return [];
+        }
+
+        return array_values(array_intersect(self::CLEAR_TARGETS, array_filter($clearTargets, 'is_string')));
     }
 
     /**
