@@ -177,6 +177,42 @@
         <source>Page %s of %s</source>
         <target state="needs-translation">Page %s of %s</target>
       </trans-unit>
+      <trans-unit id="overview.title">
+        <source>Enabled tools</source>
+        <target state="needs-translation">Enabled tools</target>
+      </trans-unit>
+      <trans-unit id="overview.description">
+        <source>Pick a tool to get started. Tools can be enabled or disabled in the extension configuration of jwtools2.</source>
+        <target state="needs-translation">Pick a tool to get started. Tools can be enabled or disabled in the extension configuration of jwtools2.</target>
+      </trans-unit>
+      <trans-unit id="overview.open">
+        <source>Open</source>
+        <target state="needs-translation">Open</target>
+      </trans-unit>
+      <trans-unit id="overview.solr.title">
+        <source>Solr</source>
+        <target state="needs-translation">Solr</target>
+      </trans-unit>
+      <trans-unit id="overview.solr.subtitle">
+        <source>Search index maintenance</source>
+        <target state="needs-translation">Search index maintenance</target>
+      </trans-unit>
+      <trans-unit id="overview.solr.description">
+        <source>Shows all root pages with a Solr configuration and the state of their Index Queue. Re-index single records, rebuild the Index Queue for all sites or clear the index of a site or core completely.</source>
+        <target state="needs-translation">Shows all root pages with a Solr configuration and the state of their Index Queue. Re-index single records, rebuild the Index Queue for all sites or clear the index of a site or core completely.</target>
+      </trans-unit>
+      <trans-unit id="overview.fileMetaData.subtitle">
+        <source>Images and their metadata</source>
+        <target state="needs-translation">Images and their metadata</target>
+      </trans-unit>
+      <trans-unit id="overview.empty.title">
+        <source>No tools enabled</source>
+        <target state="needs-translation">No tools enabled</target>
+      </trans-unit>
+      <trans-unit id="overview.empty.description">
+        <source>Enable the tools you need in Admin Tools &gt; Settings &gt; Extension Configuration &gt; jwtools2.</source>
+        <target state="needs-translation">Enable the tools you need in Admin Tools &gt; Settings &gt; Extension Configuration &gt; jwtools2.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
