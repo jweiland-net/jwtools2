@@ -33,6 +33,258 @@
       <trans-unit id="mod.solr.configuredRootPages" xml:space="preserve">
 				<source>Root Pages with Solr configuration</source>
 			<target>crwdns418803:0crwdne418803:0</target></trans-unit>
+      <trans-unit id="mod.solr.configuredRootPages.description" xml:space="preserve">
+				<source>Load the indexing progress or create the index queue for all listed root pages. The root pages are processed one after another.</source>
+			<target>crwdns421919:0crwdne421919:0</target></trans-unit>
+      <trans-unit id="mod.solr.memoryUsage.description" xml:space="preserve">
+				<source>Peak memory usage: %s %% of the PHP memory_limit</source>
+			<target>crwdns421921:0%scrwdne421921:0</target></trans-unit>
+      <trans-unit id="mod.solr.actions.allSites" xml:space="preserve">
+				<source>Actions for all root pages</source>
+			<target>crwdns421923:0crwdne421923:0</target></trans-unit>
+      <trans-unit id="mod.solr.button.showProgress" xml:space="preserve">
+				<source>Show Solr progress</source>
+			<target>crwdns421925:0crwdne421925:0</target></trans-unit>
+      <trans-unit id="mod.solr.button.createIndexQueue" xml:space="preserve">
+				<source>Create Solr index queue…</source>
+			<target>crwdns421927:0crwdne421927:0</target></trans-unit>
+      <trans-unit id="mod.solr.table.uid" xml:space="preserve">
+				<source>UID</source>
+			<target>crwdns421929:0crwdne421929:0</target></trans-unit>
+      <trans-unit id="mod.solr.table.title" xml:space="preserve">
+				<source>Title</source>
+			<target>crwdns421931:0crwdne421931:0</target></trans-unit>
+      <trans-unit id="mod.solr.table.status" xml:space="preserve">
+				<source>Status</source>
+			<target>crwdns421933:0crwdne421933:0</target></trans-unit>
+      <trans-unit id="mod.solr.table.actions" xml:space="preserve">
+				<source>Actions</source>
+			<target>crwdns421935:0crwdne421935:0</target></trans-unit>
+      <trans-unit id="mod.solr.status.indexing" xml:space="preserve">
+				<source>Currently indexing</source>
+			<target>crwdns421937:0crwdne421937:0</target></trans-unit>
+      <trans-unit id="mod.solr.status.notLoaded" xml:space="preserve">
+				<source>Not loaded yet</source>
+			<target>crwdns421939:0crwdne421939:0</target></trans-unit>
+      <trans-unit id="mod.solr.action.show" xml:space="preserve">
+				<source>Show details</source>
+			<target>crwdns421941:0crwdne421941:0</target></trans-unit>
+      <trans-unit id="mod.solr.action.clearIndex" xml:space="preserve">
+				<source>Clear index…</source>
+			<target>crwdns421943:0crwdne421943:0</target></trans-unit>
+      <trans-unit id="mod.solr.action.createIndexQueue" xml:space="preserve">
+				<source>Create index queue…</source>
+			<target>crwdns421945:0crwdne421945:0</target></trans-unit>
+      <trans-unit id="mod.solr.noRootPages.title" xml:space="preserve">
+				<source>No root pages found</source>
+			<target>crwdns421947:0crwdne421947:0</target></trans-unit>
+      <trans-unit id="mod.solr.noRootPages.message" xml:space="preserve">
+				<source>There are currently no root pages with a Solr configuration.</source>
+			<target>crwdns421949:0crwdne421949:0</target></trans-unit>
+      <trans-unit id="mod.solr.show.nextRun.title" xml:space="preserve">
+				<source>Next scheduler run</source>
+			<target>crwdns421951:0crwdne421951:0</target></trans-unit>
+      <trans-unit id="mod.solr.show.nextRun.message" xml:space="preserve">
+				<source>This site will be processed in approximately %s seconds.</source>
+			<target>crwdns421953:0%scrwdne421953:0</target></trans-unit>
+      <trans-unit id="mod.solr.show.nextRun.unknown" xml:space="preserve">
+				<source>The next run could not be calculated. Either the scheduler task is missing or has never been executed, or this site is being processed right now.</source>
+			<target>crwdns421955:0crwdne421955:0</target></trans-unit>
+      <trans-unit id="mod.solr.show.configurationNames" xml:space="preserve">
+				<source>Enabled index queue configurations</source>
+			<target>crwdns421957:0crwdne421957:0</target></trans-unit>
+      <trans-unit id="mod.solr.show.configurationNames.description" xml:space="preserve">
+				<source>Select a configuration to index a single record immediately.</source>
+			<target>crwdns421959:0crwdne421959:0</target></trans-unit>
+      <trans-unit id="mod.solr.show.noConfigurationNames.title" xml:space="preserve">
+				<source>No configurations enabled</source>
+			<target>crwdns421961:0crwdne421961:0</target></trans-unit>
+      <trans-unit id="mod.solr.show.noConfigurationNames.message" xml:space="preserve">
+				<source>This site has no enabled index queue configurations.</source>
+			<target>crwdns421963:0crwdne421963:0</target></trans-unit>
+      <trans-unit id="mod.solr.indexQueue.title" xml:space="preserve">
+				<source>Index single record</source>
+			<target>crwdns421965:0crwdne421965:0</target></trans-unit>
+      <trans-unit id="mod.solr.indexQueue.description" xml:space="preserve">
+				<source>Index queue configuration "%s" of site "%s"</source>
+			<target>crwdns421967:0%scrwdnd421967:0%scrwdne421967:0</target></trans-unit>
+      <trans-unit id="mod.solr.indexQueue.recordUid" xml:space="preserve">
+				<source>Record UID</source>
+			<target>crwdns421969:0crwdne421969:0</target></trans-unit>
+      <trans-unit id="mod.solr.indexQueue.recordUid.description" xml:space="preserve">
+				<source>The record must already exist in the Solr index queue of this site.</source>
+			<target>crwdns421971:0crwdne421971:0</target></trans-unit>
+      <trans-unit id="mod.solr.indexQueue.submit" xml:space="preserve">
+				<source>Start indexing</source>
+			<target>crwdns421973:0crwdne421973:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.title" xml:space="preserve">
+				<source>Clear index</source>
+			<target>crwdns421975:0crwdne421975:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.site" xml:space="preserve">
+				<source>Site: %s (UID %s)</source>
+			<target>crwdns421977:0%scrwdnd421977:0%scrwdne421977:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.intro" xml:space="preserve">
+				<source>Clearing needs two selections: the index queue configurations (step 1) and what should be cleared for them (step 2). Both are required.</source>
+			<target>crwdns422061:0crwdne422061:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.connector" xml:space="preserve">
+				<source>and</source>
+			<target>crwdns422063:0crwdne422063:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.step" xml:space="preserve">
+				<source>Step %s:</source>
+			<target>crwdns422065:0%scrwdne422065:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.step.configurations.title" xml:space="preserve">
+				<source>Select configurations</source>
+			<target>crwdns422067:0crwdne422067:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.step.configurations.help" xml:space="preserve">
+				<source>Required: select at least one configuration. Only entries of the selected configurations will be removed.</source>
+			<target>crwdns422069:0crwdne422069:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.step.configurations.error" xml:space="preserve">
+				<source>Please select at least one index queue configuration.</source>
+			<target>crwdns422071:0crwdne422071:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.step.targets.title" xml:space="preserve">
+				<source>Select what to clear</source>
+			<target>crwdns422073:0crwdne422073:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.step.targets.help" xml:space="preserve">
+				<source>Required: select at least one entry. It will be cleared for each configuration selected in step 1.</source>
+			<target>crwdns422075:0crwdne422075:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.step.targets.error" xml:space="preserve">
+				<source>Please select at least one entry that should be cleared.</source>
+			<target>crwdns422077:0crwdne422077:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.step.review.title" xml:space="preserve">
+				<source>Review and clear</source>
+			<target>crwdns422079:0crwdne422079:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.summary.incomplete.title" xml:space="preserve">
+				<source>Selection incomplete</source>
+			<target>crwdns422081:0crwdne422081:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.summary.incomplete.empty" xml:space="preserve">
+				<source>Select at least one configuration in step 1 and at least one entry in step 2.</source>
+			<target>crwdns422083:0crwdne422083:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.summary.incomplete.missingTargets" xml:space="preserve">
+				<source>Configurations are selected. Now select in step 2 what should be cleared.</source>
+			<target>crwdns422085:0crwdne422085:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.summary.incomplete.missingConfigurations" xml:space="preserve">
+				<source>Entries to clear are selected. Now select at least one configuration in step 1.</source>
+			<target>crwdns422087:0crwdne422087:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.summary.ready.title" xml:space="preserve">
+				<source>The following will be cleared</source>
+			<target>crwdns422089:0crwdne422089:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.summary.ready.configurations" xml:space="preserve">
+				<source>for each of these configurations:</source>
+			<target>crwdns422091:0crwdne422091:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.target.item" xml:space="preserve">
+				<source>Local Solr table tx_solr_indexqueue_item</source>
+			<target>crwdns421985:0crwdne421985:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.target.file" xml:space="preserve">
+				<source>Local Solr table tx_solr_indexqueue_file</source>
+			<target>crwdns421987:0crwdne421987:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.target.solr" xml:space="preserve">
+				<source>Documents in the Solr index on the Solr server</source>
+			<target>crwdns421989:0crwdne421989:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.warning.title" xml:space="preserve">
+				<source>This cannot be undone</source>
+			<target>crwdns421991:0crwdne421991:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.warning.message" xml:space="preserve">
+				<source>The selected entries of this site will be deleted immediately. They have to be added to the index queue and indexed again afterwards.</source>
+			<target>crwdns421993:0crwdne421993:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearIndex.submit" xml:space="preserve">
+				<source>Clear index</source>
+			<target>crwdns421995:0crwdne421995:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearFullIndex.title" xml:space="preserve">
+				<source>Clear index of all sites</source>
+			<target>crwdns421997:0crwdne421997:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearFullIndex.intro" xml:space="preserve">
+				<source>Clearing needs two selections: the index queue configurations (step 1) and what should be cleared for them (step 2). Both are required. The selection is then cleared on every site listed under “Affected sites”, one site after another.</source>
+			<target>crwdns422093:0crwdne422093:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearFullIndex.step.configurations.help" xml:space="preserve">
+				<source>Required: select at least one configuration. The list combines the configurations of all sites, so not every site has to use each of them.</source>
+			<target>crwdns422095:0crwdne422095:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearFullIndex.summary.ready.sites" xml:space="preserve">
+				<source>Sites affected: %s (all sites listed below)</source>
+			<target>crwdns422097:0%scrwdne422097:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearFullIndex.warning.message" xml:space="preserve">
+				<source>The selected entries of ALL listed sites will be deleted immediately. They have to be added to the index queue and indexed again afterwards.</source>
+			<target>crwdns422001:0crwdne422001:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearFullIndex.submit" xml:space="preserve">
+				<source>Clear index of all sites</source>
+			<target>crwdns422003:0crwdne422003:0</target></trans-unit>
+      <trans-unit id="mod.solr.clearFullIndex.sites" xml:space="preserve">
+				<source>Affected sites</source>
+			<target>crwdns422005:0crwdne422005:0</target></trans-unit>
+      <trans-unit id="mod.solr.validation.error" xml:space="preserve">
+				<source>Error</source>
+			<target>crwdns422007:0crwdne422007:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.indexQueueModal.title" xml:space="preserve">
+				<source>Create Solr index queue</source>
+			<target>crwdns422009:0crwdne422009:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.indexQueueModal.description.allSites" xml:space="preserve">
+				<source>Select the index queue configurations to be initialized for all root pages. Configurations that are not enabled for a root page are skipped.</source>
+			<target>crwdns422011:0crwdne422011:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.indexQueueModal.description.site" xml:space="preserve">
+				<source>Select the index queue configurations to be initialized for root page "%s" (UID %s).</source>
+			<target>crwdns422013:0%scrwdnd422013:0%scrwdne422013:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.indexQueueModal.configurations" xml:space="preserve">
+				<source>Index queue configurations</source>
+			<target>crwdns422015:0crwdne422015:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.indexQueueModal.noSelection" xml:space="preserve">
+				<source>Please select at least one configuration.</source>
+			<target>crwdns422017:0crwdne422017:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.indexQueueModal.selectAll" xml:space="preserve">
+				<source>Select all</source>
+			<target>crwdns422019:0crwdne422019:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.indexQueueModal.deselectAll" xml:space="preserve">
+				<source>Deselect all</source>
+			<target>crwdns422021:0crwdne422021:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.indexQueueModal.noConfigurations" xml:space="preserve">
+				<source>No enabled index queue configurations found.</source>
+			<target>crwdns422023:0crwdne422023:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.indexQueueModal.button.cancel" xml:space="preserve">
+				<source>Cancel</source>
+			<target>crwdns422025:0crwdne422025:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.indexQueueModal.button.create" xml:space="preserve">
+				<source>Create index queue</source>
+			<target>crwdns422027:0crwdne422027:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.status.created" xml:space="preserve">
+				<source>Created: %s</source>
+			<target>crwdns422029:0%scrwdne422029:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.status.failed" xml:space="preserve">
+				<source>Failed: %s</source>
+			<target>crwdns422031:0%scrwdne422031:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.status.nothingToCreate" xml:space="preserve">
+				<source>No selected configuration enabled</source>
+			<target>crwdns422033:0crwdne422033:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.notification.success.title" xml:space="preserve">
+				<source>Success</source>
+			<target>crwdns422035:0crwdne422035:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.notification.created.allSites" xml:space="preserve">
+				<source>The index queue has been created for all root pages.</source>
+			<target>crwdns422037:0crwdne422037:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.notification.created.site" xml:space="preserve">
+				<source>The index queue has been created for root page "%s".</source>
+			<target>crwdns422039:0%scrwdne422039:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.notification.error.title" xml:space="preserve">
+				<source>Error</source>
+			<target>crwdns422041:0crwdne422041:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.notification.error.message" xml:space="preserve">
+				<source>The request for at least one root page failed. Please check the logs.</source>
+			<target>crwdns422043:0crwdne422043:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.clearFullIndex.selectionMissing" xml:space="preserve">
+				<source>Please select at least one index queue configuration and at least one entry to clear.</source>
+			<target>crwdns422099:0crwdne422099:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.clearFullIndex.status.running" xml:space="preserve">
+				<source>Clearing…</source>
+			<target>crwdns422101:0crwdne422101:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.clearFullIndex.status.cleared" xml:space="preserve">
+				<source>Cleared</source>
+			<target>crwdns422103:0crwdne422103:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.clearFullIndex.status.failed" xml:space="preserve">
+				<source>Failed</source>
+			<target>crwdns422105:0crwdne422105:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.clearFullIndex.notification.success" xml:space="preserve">
+				<source>The selected entries of all root pages have been cleared.</source>
+			<target>crwdns422107:0crwdne422107:0</target></trans-unit>
+      <trans-unit id="mod.solr.js.clearFullIndex.notification.error" xml:space="preserve">
+				<source>Clearing root page %s failed: %s</source>
+			<target>crwdns422109:0%scrwdnd422109:0%scrwdne422109:0</target></trans-unit>
       <trans-unit id="fileMetaData.title">
         <source>File metadata overview</source>
         <target>crwdns418805:0crwdne418805:0</target>
@@ -212,6 +464,38 @@
       <trans-unit id="overview.empty.description">
         <source>Enable the tools you need in Admin Tools &gt; Settings &gt; Extension Configuration &gt; jwtools2.</source>
         <target>crwdns421917:0crwdne421917:0</target>
+      </trans-unit>
+      <trans-unit id="shortcut.displayName">
+        <source>%1$s - %2$s</source>
+        <target>crwdns422045:0%1$scrwdnd422045:0%2$scrwdne422045:0</target>
+      </trans-unit>
+      <trans-unit id="shortcut.Tools.overview">
+        <source>Overview</source>
+        <target>crwdns422047:0crwdne422047:0</target>
+      </trans-unit>
+      <trans-unit id="shortcut.Solr.list">
+        <source>Solr: Overview</source>
+        <target>crwdns422049:0crwdne422049:0</target>
+      </trans-unit>
+      <trans-unit id="shortcut.Solr.show">
+        <source>Solr: Root page %1$s</source>
+        <target>crwdns422051:0%1$scrwdne422051:0</target>
+      </trans-unit>
+      <trans-unit id="shortcut.Solr.showIndexQueue">
+        <source>Solr: Index Queue "%2$s" of root page %1$s</source>
+        <target>crwdns422053:0%2$scrwdnd422053:0%1$scrwdne422053:0</target>
+      </trans-unit>
+      <trans-unit id="shortcut.Solr.showClearIndexForm">
+        <source>Solr: Clear index of root page %1$s</source>
+        <target>crwdns422055:0%1$scrwdne422055:0</target>
+      </trans-unit>
+      <trans-unit id="shortcut.Solr.showClearFullIndexForm">
+        <source>Solr: Clear full index</source>
+        <target>crwdns422057:0crwdne422057:0</target>
+      </trans-unit>
+      <trans-unit id="shortcut.FileMetaData.list">
+        <source>File metadata overview</source>
+        <target>crwdns422059:0crwdne422059:0</target>
       </trans-unit>
     </body>
   </file>
