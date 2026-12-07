@@ -55,6 +55,20 @@ class SolrController extends AbstractController
         }
     }
 
+    /**
+     * Never bookmark data modifying actions. Point to their form/view instead.
+     *
+     * @return array<string, string>
+     */
+    #[\Override]
+    protected function getShortcutActionMapping(): array
+    {
+        return [
+            'indexOneRecord' => 'showIndexQueue',
+            'clearIndex' => 'showClearIndexForm',
+        ];
+    }
+
     public function listAction(): ResponseInterface
     {
         $this->moduleTemplate->assign('sites', $this->solrRepository->findAllAvailableSites());

@@ -170,6 +170,31 @@
 			<trans-unit id="overview.empty.description">
 				<source>Enable the tools you need in Admin Tools &gt; Settings &gt; Extension Configuration &gt; jwtools2.</source>
 			</trans-unit>
+
+			<trans-unit id="shortcut.displayName">
+				<source>%1$s - %2$s</source>
+			</trans-unit>
+			<trans-unit id="shortcut.Tools.overview">
+				<source>Overview</source>
+			</trans-unit>
+			<trans-unit id="shortcut.Solr.list">
+				<source>Solr: Overview</source>
+			</trans-unit>
+			<trans-unit id="shortcut.Solr.show">
+				<source>Solr: Root page %1$s</source>
+			</trans-unit>
+			<trans-unit id="shortcut.Solr.showIndexQueue">
+				<source>Solr: Index Queue "%2$s" of root page %1$s</source>
+			</trans-unit>
+			<trans-unit id="shortcut.Solr.showClearIndexForm">
+				<source>Solr: Clear index of root page %1$s</source>
+			</trans-unit>
+			<trans-unit id="shortcut.Solr.showClearFullIndexForm">
+				<source>Solr: Clear full index</source>
+			</trans-unit>
+			<trans-unit id="shortcut.FileMetaData.list">
+				<source>File metadata overview</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

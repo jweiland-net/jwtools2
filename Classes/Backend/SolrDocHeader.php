@@ -33,7 +33,6 @@ class SolrDocHeader
     public function renderDocHeader(): void
     {
         // Render Buttons
-        $this->addShortcutButton();
         $this->addCloseButton();
         $this->addModuleSelector();
     }
@@ -61,20 +60,6 @@ class SolrDocHeader
         $buttonBar
             ->addButton($overviewButton)
             ->addButton($clearFullIndexButton);
-    }
-
-    protected function addShortcutButton(): void
-    {
-        $buttonBar = $this->view
-            ->getDocHeaderComponent()
-            ->getButtonBar();
-
-        $shortcutButton = $buttonBar
-            ->makeShortcutButton()
-            ->setRouteIdentifier($this->request->getPluginName())
-            ->setDisplayName('Jwtools2');
-
-        $buttonBar->addButton($shortcutButton);
     }
 
     protected function addCloseButton(): void
