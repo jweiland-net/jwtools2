@@ -32,9 +32,10 @@ class SolrIndex {
       this.processRows('jwtools2_getSolrProgress', (row, status, data, response) => {
         if (status === 'success') {
           row.querySelector('.status').innerHTML = `
-                        <div class="progress">
-                            <div class="progress-bar" role="progressbar" aria-valuenow="${response.progress}" aria-valuemin="0" aria-valuemax="100" style="width: ${response.progress}%;"><span>${response.progress}% Complete</span></div>
-                        </div>`;
+            <div class="progress" role="progressbar" aria-label="Solr progress" aria-valuenow="${response.progress}" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar" style="width: ${response.progress}%;"></div>
+            </div>
+            <small class="text-variant">${response.progress}% complete</small>`;
         } else if (status === 'error') {
           this.displayError();
         } else if (status === 'finished') {
@@ -48,9 +49,9 @@ class SolrIndex {
     if (this.activeRows.length > 0) {
       this.processRows('jwtools2_createSolrIndexQueue', (row, status, data, response) => {
         if (status === 'success') {
-          row.querySelector('.status').textContent = 'Solr Index Queue created';
+          row.querySelector('.status').innerHTML = '<span class="badge badge-success">Index queue created</span>';
         } else if (status === 'error') {
-          alert('Error');
+          this.displayError();
         } else if (status === 'finished') {
           this.displaySuccess('Solr Index Queue of all Solr Site has been created');
         }
@@ -109,8 +110,8 @@ class SolrIndex {
     }
   }
 
-  displayError () {
-    console.log('Error!')
+  displayError() {
+    Notification.error('Error', 'The request for at least one Solr site failed. Please check the logs.');
   }
 }
 

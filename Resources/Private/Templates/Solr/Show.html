@@ -1,6 +1,7 @@
 <html lang="en"
       xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
       xmlns:t="http://typo3.org/ns/JWeiland/Jwtools2/ViewHelpers"
+      xmlns:c="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
       data-namespace-typo3-fluid="true">
 
 <f:layout name="Module"/>
@@ -8,31 +9,52 @@
 <f:section name="Content">
     <f:flashMessages/>
 
-    <div class="row">
-        <h1>{site.label}</h1>
+    <h1>{site.label}</h1>
+
+    <div class="btn-toolbar mb-4" role="toolbar">
+        <f:link.action action="showClearIndexForm"
+                       arguments="{rootPageUid: site.rootPageId}"
+                       class="btn btn-default btn-sm">
+            <c:icon identifier="actions-delete"/>
+            {f:translate(key: 'mod.solr.action.clearIndex')}
+        </f:link.action>
     </div>
 
-    <div class="panel panel-default">
-        <div class="panel-heading">
-            <h3 class="panel-title">Next Run</h3>
-        </div>
-        <div class="panel-body">
-            in {t:solr.nextRun(site: site)} seconds
-        </div>
-    </div>
+    <f:alias map="{nextRun: '{t:solr.nextRun(site: site)}'}">
+        <f:if condition="{nextRun} > 0">
+            <f:then>
+                <f:be.infobox title="{f:translate(key: 'mod.solr.show.nextRun.title')}" state="-1">
+                    <f:translate key="mod.solr.show.nextRun.message" arguments="{0: nextRun}"/>
+                </f:be.infobox>
+            </f:then>
+            <f:else>
+                <f:be.infobox title="{f:translate(key: 'mod.solr.show.nextRun.title')}" state="-2">
+                    {f:translate(key: 'mod.solr.show.nextRun.unknown')}
+                </f:be.infobox>
+            </f:else>
+        </f:if>
+    </f:alias>
 
+    <h2>{f:translate(key: 'mod.solr.show.configurationNames')}</h2>
     <f:if condition="{site.solrConfiguration.enabledIndexQueueConfigurationNames}">
-        <h2>Enabled IndexQueue Configuration names</h2>
-        <ul class="list-group">
-            <f:for each="{site.solrConfiguration.enabledIndexQueueConfigurationNames}" as="configurationName">
-                <li class="list-group-item">
+        <f:then>
+            <p>{f:translate(key: 'mod.solr.show.configurationNames.description')}</p>
+            <div class="list-group mb-4">
+                <f:for each="{site.solrConfiguration.enabledIndexQueueConfigurationNames}" as="configurationName">
                     <f:link.action action="showIndexQueue"
-                                   arguments="{rootPageUid: site.rootPageId, configurationName: configurationName}">
-                        {configurationName}
+                                   arguments="{rootPageUid: site.rootPageId, configurationName: configurationName}"
+                                   class="list-group-item list-group-item-action d-flex align-items-center">
+                        <c:icon identifier="actions-database-import"/>
+                        <span class="ms-1">{configurationName}</span>
                     </f:link.action>
-                </li>
-            </f:for>
-        </ul>
+                </f:for>
+            </div>
+        </f:then>
+        <f:else>
+            <f:be.infobox title="{f:translate(key: 'mod.solr.show.noConfigurationNames.title')}" state="-1">
+                {f:translate(key: 'mod.solr.show.noConfigurationNames.message')}
+            </f:be.infobox>
+        </f:else>
     </f:if>
 </f:section>
 </html>

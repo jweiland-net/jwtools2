@@ -9,71 +9,96 @@
 <f:section name="Content">
     <f:flashMessages/>
 
-    <div class="row">
-        <h1>{f:translate(key: 'mod.solr.solrFeaturesOverview')}</h1>
-        <h2>{f:translate(key: 'mod.solr.memoryUsageSchedulerTask')}</h2>
-    </div>
+    <h1>{f:translate(key: 'mod.solr.solrFeaturesOverview')}</h1>
 
-    <div class="row">
-        <f:alias map="{progress: '{t:solr.memoryStatus()}'}">
-            <div class="progress">
-                <div class="progress-bar"
+    <div class="card mb-4">
+        <div class="card-header">
+            <h2 class="card-title h5 mb-0">{f:translate(key: 'mod.solr.memoryUsageSchedulerTask')}</h2>
+        </div>
+        <div class="card-body">
+            <f:alias map="{progress: '{t:solr.memoryStatus()}'}">
+                <div class="progress"
                      role="progressbar"
+                     aria-label="{f:translate(key: 'mod.solr.memoryUsageSchedulerTask')}"
                      aria-valuenow="{progress}"
                      aria-valuemin="0"
-                     aria-valuemax="100"
-                     style="width: {progress}%;">
-                    <span>{progress} %</span>
+                     aria-valuemax="100">
+                    <div class="progress-bar" style="width: {progress}%;"></div>
                 </div>
-            </div>
-        </f:alias>
+                <p class="text-variant mt-2 mb-0">
+                    <f:translate key="mod.solr.memoryUsage.description" arguments="{0: progress}"/>
+                </p>
+            </f:alias>
+        </div>
     </div>
 
-    <div class="row">
-        <h2>{f:translate(key: 'mod.solr.configuredRootPages')}</h2>
-    </div>
+    <h2>{f:translate(key: 'mod.solr.configuredRootPages')}</h2>
+
     <f:if condition="{sites}">
         <f:then>
-            <div class="row">
-                <a href="#" id="showSolrProgress" class="btn btn-default">Show Solr Progress</a>
-                <a href="#" id="createSolrIndexQueue" class="btn btn-default">Create Solr Index Queue</a>
+            <p>{f:translate(key: 'mod.solr.configuredRootPages.description')}</p>
+
+            <div class="btn-toolbar mb-3" role="toolbar">
+                <div class="btn-group" role="group" aria-label="{f:translate(key: 'mod.solr.actions.allSites')}">
+                    <button type="button" id="showSolrProgress" class="btn btn-default btn-sm">
+                        <c:icon identifier="actions-refresh"/>
+                        {f:translate(key: 'mod.solr.button.showProgress')}
+                    </button>
+                    <button type="button" id="createSolrIndexQueue" class="btn btn-default btn-sm">
+                        <c:icon identifier="actions-database-import"/>
+                        {f:translate(key: 'mod.solr.button.createIndexQueue')}
+                    </button>
+                </div>
             </div>
-            <div class="row">
-                <table id="solrSites" class="table table-bordered">
+
+            <div class="table-fit">
+                <table id="solrSites" class="table table-striped table-hover">
                     <thead>
                     <tr>
-                        <th>UID</th>
-                        <th>Title</th>
-                        <th>Actions</th>
-                        <th>Status</th>
+                        <th class="col-min">{f:translate(key: 'mod.solr.table.uid')}</th>
+                        <th class="col-title">{f:translate(key: 'mod.solr.table.title')}</th>
+                        <th class="col-nowrap" style="min-width: 12rem;">{f:translate(key: 'mod.solr.table.status')}</th>
+                        <th class="col-control nowrap text-end">{f:translate(key: 'mod.solr.table.actions')}</th>
                     </tr>
                     </thead>
                     <tbody>
                     <f:for each="{sites}" as="site">
-                        <tr class="{f:if(condition: '{site.rootPageRecord.uid}=={currentRootPageUid}', then: 'bg-info')}">
-                            <td class="rootPageUid" data-root-page-uid="{site.rootPageRecord.uid}">
-                                <f:link.action action="show" arguments="{rootPageUid: site.rootPageRecord.uid}">
-                                    {site.rootPageRecord.uid}
-                                </f:link.action>
+                        <f:variable name="isCurrentSite" value="{f:if(condition: '{site.rootPageRecord.uid} == {currentRootPageUid}', then: 1, else: 0)}"/>
+                        <tr class="{f:if(condition: isCurrentSite, then: 'table-info')}">
+                            <td class="col-min rootPageUid" data-root-page-uid="{site.rootPageRecord.uid}">
+                                {site.rootPageRecord.uid}
                             </td>
-                            <td>
+                            <td class="col-title">
                                 <f:link.action action="show" arguments="{rootPageUid: site.rootPageRecord.uid}">
                                     {site.rootPageRecord.title}
-                                    <f:if condition="{site.rootPageRecord.uid}=={currentRootPageUid}">
-                                        <span
-                                            class="badge">Indexing...
-                                        </span>
-                                    </f:if>
                                 </f:link.action>
+                                <f:if condition="{isCurrentSite}">
+                                    <span class="badge badge-info ms-1">
+                                        {f:translate(key: 'mod.solr.status.indexing')}
+                                    </span>
+                                </f:if>
                             </td>
-                            <td>
-                                <f:link.action action="showClearIndexForm"
-                                               arguments="{rootPageUid: site.rootPageRecord.uid}">
-                                    <c:icon identifier="actions-selection-delete"/>
-                                    Clear Index...
-                                </f:link.action>
+                            <td class="status col-nowrap">
+                                <span class="text-variant">{f:translate(key: 'mod.solr.status.notLoaded')}</span>
                             </td>
-                            <td class="status">&nbsp;</td>
+                            <td class="col-control nowrap text-end">
+                                <div class="btn-group" role="group">
+                                    <f:link.action action="show"
+                                                   arguments="{rootPageUid: site.rootPageRecord.uid}"
+                                                   class="btn btn-default btn-sm"
+                                                   title="{f:translate(key: 'mod.solr.action.show')}">
+                                        <c:icon identifier="actions-eye"/>
+                                        <span class="visually-hidden">{f:translate(key: 'mod.solr.action.show')}</span>
+                                    </f:link.action>
+                                    <f:link.action action="showClearIndexForm"
+                                                   arguments="{rootPageUid: site.rootPageRecord.uid}"
+                                                   class="btn btn-default btn-sm"
+                                                   title="{f:translate(key: 'mod.solr.action.clearIndex')}">
+                                        <c:icon identifier="actions-delete"/>
+                                        {f:translate(key: 'mod.solr.action.clearIndex')}
+                                    </f:link.action>
+                                </div>
+                            </td>
                         </tr>
                     </f:for>
                     </tbody>
@@ -81,9 +106,9 @@
             </div>
         </f:then>
         <f:else>
-            <div class="alert alert-info" role="alert">
-                There are currently no Solr Root Pages configured
-            </div>
+            <f:be.infobox title="{f:translate(key: 'mod.solr.noRootPages.title')}" state="-1">
+                {f:translate(key: 'mod.solr.noRootPages.message')}
+            </f:be.infobox>
         </f:else>
     </f:if>
 </f:section>

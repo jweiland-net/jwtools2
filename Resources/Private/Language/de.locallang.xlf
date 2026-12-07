@@ -43,6 +43,182 @@
 				<source>Root Pages with Solr configuration</source>
 				<target>Root-Seiten mit Solr-Konfiguration</target>
 			</trans-unit>
+			<trans-unit id="mod.solr.configuredRootPages.description" xml:space="preserve" approved="yes">
+				<source>Load the indexing progress or create the index queue for all listed root pages. The root pages are processed one after another.</source>
+				<target>Laden Sie den Indexierungsfortschritt oder erstellen Sie die Index-Queue für alle aufgeführten Root-Seiten. Die Root-Seiten werden nacheinander verarbeitet.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.memoryUsage.description" xml:space="preserve" approved="yes">
+				<source>Peak memory usage: %s %% of the PHP memory_limit</source>
+				<target>Maximaler Speicherverbrauch: %s %% des PHP memory_limit</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.actions.allSites" xml:space="preserve" approved="yes">
+				<source>Actions for all root pages</source>
+				<target>Aktionen für alle Root-Seiten</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.button.showProgress" xml:space="preserve" approved="yes">
+				<source>Show Solr progress</source>
+				<target>Solr-Fortschritt anzeigen</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.button.createIndexQueue" xml:space="preserve" approved="yes">
+				<source>Create Solr index queue</source>
+				<target>Solr-Index-Queue erstellen</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.table.uid" xml:space="preserve" approved="yes">
+				<source>UID</source>
+				<target>UID</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.table.title" xml:space="preserve" approved="yes">
+				<source>Title</source>
+				<target>Titel</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.table.status" xml:space="preserve" approved="yes">
+				<source>Status</source>
+				<target>Status</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.table.actions" xml:space="preserve" approved="yes">
+				<source>Actions</source>
+				<target>Aktionen</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.status.indexing" xml:space="preserve" approved="yes">
+				<source>Currently indexing</source>
+				<target>Wird gerade indexiert</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.status.notLoaded" xml:space="preserve" approved="yes">
+				<source>Not loaded yet</source>
+				<target>Noch nicht geladen</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.action.show" xml:space="preserve" approved="yes">
+				<source>Show details</source>
+				<target>Details anzeigen</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.action.clearIndex" xml:space="preserve" approved="yes">
+				<source>Clear index…</source>
+				<target>Index leeren …</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.noRootPages.title" xml:space="preserve" approved="yes">
+				<source>No root pages found</source>
+				<target>Keine Root-Seiten gefunden</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.noRootPages.message" xml:space="preserve" approved="yes">
+				<source>There are currently no root pages with a Solr configuration.</source>
+				<target>Derzeit gibt es keine Root-Seiten mit Solr-Konfiguration.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.show.nextRun.title" xml:space="preserve" approved="yes">
+				<source>Next scheduler run</source>
+				<target>Nächster Scheduler-Lauf</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.show.nextRun.message" xml:space="preserve" approved="yes">
+				<source>This site will be processed in approximately %s seconds.</source>
+				<target>Diese Seite wird in ca. %s Sekunden verarbeitet.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.show.nextRun.unknown" xml:space="preserve" approved="yes">
+				<source>The next run could not be calculated. Either the scheduler task is missing or has never been executed, or this site is being processed right now.</source>
+				<target>Der nächste Lauf konnte nicht berechnet werden. Entweder fehlt der Scheduler-Task bzw. wurde noch nie ausgeführt, oder diese Seite wird gerade verarbeitet.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.show.configurationNames" xml:space="preserve" approved="yes">
+				<source>Enabled index queue configurations</source>
+				<target>Aktivierte Index-Queue-Konfigurationen</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.show.configurationNames.description" xml:space="preserve" approved="yes">
+				<source>Select a configuration to index a single record immediately.</source>
+				<target>Wählen Sie eine Konfiguration, um einen einzelnen Datensatz sofort zu indexieren.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.show.noConfigurationNames.title" xml:space="preserve" approved="yes">
+				<source>No configurations enabled</source>
+				<target>Keine Konfigurationen aktiviert</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.show.noConfigurationNames.message" xml:space="preserve" approved="yes">
+				<source>This site has no enabled index queue configurations.</source>
+				<target>Für diese Seite sind keine Index-Queue-Konfigurationen aktiviert.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.indexQueue.title" xml:space="preserve" approved="yes">
+				<source>Index single record</source>
+				<target>Einzelnen Datensatz indexieren</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.indexQueue.description" xml:space="preserve" approved="yes">
+				<source>Index queue configuration "%s" of site "%s"</source>
+				<target>Index-Queue-Konfiguration „%s“ der Seite „%s“</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.indexQueue.recordUid" xml:space="preserve" approved="yes">
+				<source>Record UID</source>
+				<target>Datensatz-UID</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.indexQueue.recordUid.description" xml:space="preserve" approved="yes">
+				<source>The record must already exist in the Solr index queue of this site.</source>
+				<target>Der Datensatz muss bereits in der Solr-Index-Queue dieser Seite vorhanden sein.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.indexQueue.submit" xml:space="preserve" approved="yes">
+				<source>Start indexing</source>
+				<target>Indexierung starten</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearIndex.title" xml:space="preserve" approved="yes">
+				<source>Clear index</source>
+				<target>Index leeren</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearIndex.site" xml:space="preserve" approved="yes">
+				<source>Site: %s (UID %s)</source>
+				<target>Seite: %s (UID %s)</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearIndex.configurationNames" xml:space="preserve" approved="yes">
+				<source>Index queue configurations</source>
+				<target>Index-Queue-Konfigurationen</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearIndex.configurationNames.description" xml:space="preserve" approved="yes">
+				<source>Only entries of the selected configurations will be removed.</source>
+				<target>Es werden nur Einträge der ausgewählten Konfigurationen entfernt.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearIndex.targets" xml:space="preserve" approved="yes">
+				<source>What should be cleared?</source>
+				<target>Was soll geleert werden?</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearIndex.target.item" xml:space="preserve" approved="yes">
+				<source>Local Solr table tx_solr_indexqueue_item</source>
+				<target>Lokale Solr-Tabelle tx_solr_indexqueue_item</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearIndex.target.file" xml:space="preserve" approved="yes">
+				<source>Local Solr table tx_solr_indexqueue_file</source>
+				<target>Lokale Solr-Tabelle tx_solr_indexqueue_file</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearIndex.target.solr" xml:space="preserve" approved="yes">
+				<source>Documents in the Solr index on the Solr server</source>
+				<target>Dokumente im Solr-Index auf dem Solr-Server</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearIndex.warning.title" xml:space="preserve" approved="yes">
+				<source>This cannot be undone</source>
+				<target>Dies kann nicht rückgängig gemacht werden</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearIndex.warning.message" xml:space="preserve" approved="yes">
+				<source>The selected entries of this site will be deleted immediately. They have to be added to the index queue and indexed again afterwards.</source>
+				<target>Die ausgewählten Einträge dieser Seite werden sofort gelöscht. Sie müssen anschließend erneut in die Index-Queue aufgenommen und indexiert werden.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearIndex.submit" xml:space="preserve" approved="yes">
+				<source>Clear index</source>
+				<target>Index leeren</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearFullIndex.title" xml:space="preserve" approved="yes">
+				<source>Clear index of all sites</source>
+				<target>Index aller Seiten leeren</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearFullIndex.configurationNames.description" xml:space="preserve" approved="yes">
+				<source>This is a merged list of the configuration names of all sites.</source>
+				<target>Zusammengeführte Liste der Konfigurationsnamen aller Seiten.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearFullIndex.warning.message" xml:space="preserve" approved="yes">
+				<source>The selected entries of ALL listed sites will be deleted immediately. They have to be added to the index queue and indexed again afterwards.</source>
+				<target>Die ausgewählten Einträge ALLER aufgeführten Seiten werden sofort gelöscht. Sie müssen anschließend erneut in die Index-Queue aufgenommen und indexiert werden.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearFullIndex.submit" xml:space="preserve" approved="yes">
+				<source>Clear index of all sites</source>
+				<target>Index aller Seiten leeren</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearFullIndex.sites" xml:space="preserve" approved="yes">
+				<source>Affected sites</source>
+				<target>Betroffene Seiten</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.validation.error" xml:space="preserve" approved="yes">
+				<source>Error</source>
+				<target>Fehler</target>
+			</trans-unit>
 
 			<trans-unit id="fileMetaData.title">
 				<source>File metadata overview</source>
