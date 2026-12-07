@@ -8,78 +8,103 @@
 <f:section name="Content">
     <f:flashMessages/>
 
-    <h1>Clear Index of all sites</h1>
+    <h1>{f:translate(key: 'mod.solr.clearFullIndex.title')}</h1>
 
-    <f:form action="clearFullIndex" class="form">
-        <h2>
-            Configuration names
-            <small>This is a merged collection of all configuration names of all sites</small>
-        </h2>
-        <f:render section="validationResults" arguments="{field: 'configurationNames'}"/>
-        <f:for each="{configurationNamesOfAllSites}" as="enabledConfigurationName">
-            <div class="form-group">
-                <f:form.checkbox id="configurationName-{enabledConfigurationName}" class="configurationNames"
-                                 name="configurationNames"
-                                 multiple="1"
-                                 value="{enabledConfigurationName}"/>
-                <label for="configurationName-{enabledConfigurationName}">{enabledConfigurationName}</label>
+    <f:form action="clearFullIndex">
+        <fieldset class="mb-4">
+            <legend class="h2">{f:translate(key: 'mod.solr.clearIndex.configurationNames')}</legend>
+            <p>{f:translate(key: 'mod.solr.clearFullIndex.configurationNames.description')}</p>
+            <f:render section="validationResults" arguments="{field: 'configurationNames'}"/>
+            <f:for each="{configurationNamesOfAllSites}" as="enabledConfigurationName">
+                <div class="form-check">
+                    <f:form.checkbox id="configurationName-{enabledConfigurationName}"
+                                     class="form-check-input configurationNames"
+                                     name="configurationNames"
+                                     multiple="1"
+                                     value="{enabledConfigurationName}"/>
+                    <label class="form-check-label" for="configurationName-{enabledConfigurationName}">
+                        {enabledConfigurationName}
+                    </label>
+                </div>
+            </f:for>
+        </fieldset>
+
+        <fieldset class="mb-4">
+            <legend class="h2">{f:translate(key: 'mod.solr.clearIndex.targets')}</legend>
+            <f:render section="validationResults" arguments="{field: 'clear'}"/>
+            <div class="form-check">
+                <f:form.checkbox id="clearItem" class="form-check-input clear" name="clear" multiple="1" value="clearItem"/>
+                <label class="form-check-label" for="clearItem">
+                    {f:translate(key: 'mod.solr.clearIndex.target.item')}
+                </label>
             </div>
-        </f:for>
+            <div class="form-check">
+                <f:form.checkbox id="clearFile" class="form-check-input clear" name="clear" multiple="1" value="clearFile"/>
+                <label class="form-check-label" for="clearFile">
+                    {f:translate(key: 'mod.solr.clearIndex.target.file')}
+                </label>
+            </div>
+            <div class="form-check">
+                <f:form.checkbox id="clearSolr" class="form-check-input clear" name="clear" multiple="1" value="clearSolr"/>
+                <label class="form-check-label" for="clearSolr">
+                    {f:translate(key: 'mod.solr.clearIndex.target.solr')}
+                </label>
+            </div>
+        </fieldset>
 
-        <h2>Choose which index should be cleared</h2>
-        <f:render section="validationResults" arguments="{field: 'clear'}"/>
-        <div class="form-group">
-            <f:form.checkbox id="clearItem" class="clear" name="clear" multiple="1" value="clearItem"/>
-            <label for="clearItem">Clear local Solr table: tx_solr_indexqueue_item</label>
-        </div>
-        <div class="form-group">
-            <f:form.checkbox id="clearFile" class="clear" name="clear" multiple="1" value="clearFile"/>
-            <label for="clearFile">Clear local Solr table: tx_solr_indexqueue_file</label>
-        </div>
-        <div class="form-group">
-            <f:form.checkbox id="clearSolr" class="clear" name="clear" multiple="1" value="clearSolr"/>
-            <label for="clearSolr">Clear Solr Index</label>
-        </div>
+        <f:be.infobox title="{f:translate(key: 'mod.solr.clearIndex.warning.title')}" state="1">
+            {f:translate(key: 'mod.solr.clearFullIndex.warning.message')}
+        </f:be.infobox>
 
-        <f:form.submit id="clearFullIndex" value="Clear"/>
+        <f:form.button type="submit" id="clearFullIndex" class="btn btn-danger mb-4">
+            <c:icon identifier="actions-delete"/>
+            {f:translate(key: 'mod.solr.clearFullIndex.submit')}
+        </f:form.button>
     </f:form>
 
-    <h2>Configured Sites</h2>
+    <h2>{f:translate(key: 'mod.solr.clearFullIndex.sites')}</h2>
     <f:if condition="{sites}">
         <f:then>
-            <table class="table table-bordered">
-                <thead>
-                <tr>
-                    <th>UID</th>
-                    <th>Title</th>
-                    <th>Status</th>
-                </tr>
-                </thead>
-                <tbody>
-                <f:for each="{sites}" as="site">
+            <div class="table-fit">
+                <table class="table table-striped table-hover">
+                    <thead>
                     <tr>
-                        <td class="rootPageUid" data-root-page-uid="{site.rootPageRecord.uid}">{site.rootPageRecord.uid}</td>
-                        <td>{site.rootPageRecord.title}</td>
-                        <td>
-                            <div class="status" style="display: none;">
-                                <c:icon identifier="spinner-circle-dark"/>
-                            </div>
-                        </td>
+                        <th class="col-min">{f:translate(key: 'mod.solr.table.uid')}</th>
+                        <th class="col-title">{f:translate(key: 'mod.solr.table.title')}</th>
+                        <th>{f:translate(key: 'mod.solr.table.status')}</th>
                     </tr>
-                </f:for>
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                    <f:for each="{sites}" as="site">
+                        <tr>
+                            <td class="col-min rootPageUid" data-root-page-uid="{site.rootPageRecord.uid}">
+                                {site.rootPageRecord.uid}
+                            </td>
+                            <td class="col-title">{site.rootPageRecord.title}</td>
+                            <td>
+                                <div class="status" style="display: none;">
+                                    <c:icon identifier="spinner-circle-dark"/>
+                                </div>
+                            </td>
+                        </tr>
+                    </f:for>
+                    </tbody>
+                </table>
+            </div>
         </f:then>
         <f:else>
-            No Solr RootPages configured
+            <f:be.infobox title="{f:translate(key: 'mod.solr.noRootPages.title')}" state="-1">
+                {f:translate(key: 'mod.solr.noRootPages.message')}
+            </f:be.infobox>
         </f:else>
     </f:if>
 </f:section>
+
 <f:section name="validationResults">
     <f:form.validationResults for="{field}">
         <f:if condition="{validationResults.flattenedErrors}">
             <f:for each="{validationResults.errors}" as="error">
-                <f:be.infobox title="Error" message="{error.message}" state="2" disableIcon="0"/>
+                <f:be.infobox title="{f:translate(key: 'mod.solr.validation.error')}" message="{error.message}" state="2"/>
             </f:for>
         </f:if>
     </f:form.validationResults>

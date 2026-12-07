@@ -1,5 +1,6 @@
 <html lang="en"
       xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:c="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
       data-namespace-typo3-fluid="true">
 
 <f:layout name="Module"/>
@@ -7,11 +8,28 @@
 <f:section name="Content">
     <f:flashMessages/>
 
-    <h1>Index individual record for configuration "{configurationName}"</h1>
+    <h1>{f:translate(key: 'mod.solr.indexQueue.title')}</h1>
+    <p>
+        <f:translate key="mod.solr.indexQueue.description" arguments="{0: configurationName, 1: site.label}"/>
+    </p>
+
     <f:form action="indexOneRecord" arguments="{rootPageUid: site.rootPageId, configurationName: configurationName}">
-        <f:form.textfield name="recordUid" placeholder="Record UID"/>
-        <br>
-        <f:form.submit value="Start Indexing"/>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="recordUid" class="form-label">{f:translate(key: 'mod.solr.indexQueue.recordUid')}</label>
+                <f:form.textfield id="recordUid"
+                                  name="recordUid"
+                                  type="number"
+                                  class="form-control"
+                                  additionalAttributes="{min: 1}"
+                                  placeholder="{f:translate(key: 'mod.solr.indexQueue.recordUid')}"/>
+                <div class="form-text">{f:translate(key: 'mod.solr.indexQueue.recordUid.description')}</div>
+            </div>
+        </div>
+        <f:form.button type="submit" class="btn btn-primary">
+            <c:icon identifier="actions-play"/>
+            {f:translate(key: 'mod.solr.indexQueue.submit')}
+        </f:form.button>
     </f:form>
 </f:section>
 </html>

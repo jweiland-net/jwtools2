@@ -57,10 +57,31 @@ class SolrController extends AbstractController
 
     public function listAction(): ResponseInterface
     {
-        $this->moduleTemplate->assign('sites', $this->solrRepository->findAllAvailableSites());
+        $this->moduleTemplate->assign(
+            'sites',
+            $this->sortSitesByRootPageUid($this->solrRepository->findAllAvailableSites()),
+        );
         $this->moduleTemplate->assign('currentRootPageUid', $this->registry->get('jwtools2-solr', 'rootPageId', 0));
 
         return $this->moduleTemplate->renderResponse('Solr/List');
+    }
+
+    /**
+     * Sort sites by root page UID for display purposes only.
+     * Do not move this into SolrRepository::findAllAvailableSites(),
+     * as NextRunViewHelper relies on the original order of that method.
+     *
+     * @param Site[] $sites
+     * @return Site[]
+     */
+    private function sortSitesByRootPageUid(array $sites): array
+    {
+        uasort(
+            $sites,
+            static fn(Site $site, Site $otherSite): int => $site->getRootPageId() <=> $otherSite->getRootPageId(),
+        );
+
+        return $sites;
     }
 
     public function showAction(int $rootPageUid): ResponseInterface

@@ -1,5 +1,6 @@
 <html lang="en"
       xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:c="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
       data-namespace-typo3-fluid="true">
 
 <f:layout name="Module"/>
@@ -7,46 +8,75 @@
 <f:section name="Content">
     <f:flashMessages/>
 
-    <h1>Clear Index</h1>
+    <h1>{f:translate(key: 'mod.solr.clearIndex.title')}</h1>
+    <p class="lead">
+        <f:translate key="mod.solr.clearIndex.site" arguments="{0: site.rootPageRecord.title, 1: site.rootPageRecord.uid}"/>
+    </p>
 
-    <f:form action="clearIndex" class="form">
+    <f:form action="clearIndex">
         <f:form.hidden name="rootPageUid" value="{site.rootPageRecord.uid}"/>
 
-        <h2>Enabled configuration names for Site: {site.rootPageRecord.title} ({site.rootPageRecord.uid})</h2>
-        <f:render section="validationResults" arguments="{field: 'configurationNames'}"/>
-        <f:for each="{enabledConfigurationNames}" as="enabledConfigurationName">
-            <div class="form-group">
-                <f:form.checkbox id="configurationName-{enabledConfigurationName}"
-                                 name="configurationNames" multiple="1"
-                                 value="{enabledConfigurationName}"/>
-                <label for="configurationName-{enabledConfigurationName}">{enabledConfigurationName}</label>
-            </div>
-        </f:for>
+        <fieldset class="mb-4">
+            <legend class="h2">{f:translate(key: 'mod.solr.clearIndex.configurationNames')}</legend>
+            <p>{f:translate(key: 'mod.solr.clearIndex.configurationNames.description')}</p>
+            <f:render section="validationResults" arguments="{field: 'configurationNames'}"/>
+            <f:for each="{enabledConfigurationNames}" as="enabledConfigurationName">
+                <div class="form-check">
+                    <f:form.checkbox id="configurationName-{enabledConfigurationName}"
+                                     class="form-check-input"
+                                     name="configurationNames"
+                                     multiple="1"
+                                     value="{enabledConfigurationName}"/>
+                    <label class="form-check-label" for="configurationName-{enabledConfigurationName}">
+                        {enabledConfigurationName}
+                    </label>
+                </div>
+            </f:for>
+        </fieldset>
 
-        <h2>Choose which index should be cleared</h2>
-        <f:render section="validationResults" arguments="{field: 'clear'}"/>
-        <div class="form-group">
-            <f:form.checkbox id="clearItem" name="clear" multiple="1" value="clearItem"/>
-            <label for="clearItem">Clear local Solr table: tx_solr_indexqueue_item</label>
-        </div>
-        <div class="form-group">
-            <f:form.checkbox id="clearFile" name="clear" multiple="1" value="clearFile"/>
-            <label for="clearFile">Clear local Solr table: tx_solr_indexqueue_file</label>
-        </div>
-        <div class="form-group">
-            <f:form.checkbox id="clearSolr" name="clear" multiple="1" value="clearSolr"/>
-            <label for="clearSolr">Clear Solr Index</label>
-        </div>
+        <fieldset class="mb-4">
+            <legend class="h2">{f:translate(key: 'mod.solr.clearIndex.targets')}</legend>
+            <f:render section="validationResults" arguments="{field: 'clear'}"/>
+            <f:render section="clearTargets"/>
+        </fieldset>
 
-        <f:form.button value="Clear"/>
+        <f:be.infobox title="{f:translate(key: 'mod.solr.clearIndex.warning.title')}" state="1">
+            {f:translate(key: 'mod.solr.clearIndex.warning.message')}
+        </f:be.infobox>
+
+        <f:form.button type="submit" class="btn btn-danger">
+            <c:icon identifier="actions-delete"/>
+            {f:translate(key: 'mod.solr.clearIndex.submit')}
+        </f:form.button>
     </f:form>
+</f:section>
+
+<f:section name="clearTargets">
+    <div class="form-check">
+        <f:form.checkbox id="clearItem" class="form-check-input" name="clear" multiple="1" value="clearItem"/>
+        <label class="form-check-label" for="clearItem">
+            {f:translate(key: 'mod.solr.clearIndex.target.item')}
+        </label>
+    </div>
+    <div class="form-check">
+        <f:form.checkbox id="clearFile" class="form-check-input" name="clear" multiple="1" value="clearFile"/>
+        <label class="form-check-label" for="clearFile">
+            {f:translate(key: 'mod.solr.clearIndex.target.file')}
+        </label>
+    </div>
+    <div class="form-check">
+        <f:form.checkbox id="clearSolr" class="form-check-input" name="clear" multiple="1" value="clearSolr"/>
+        <label class="form-check-label" for="clearSolr">
+            {f:translate(key: 'mod.solr.clearIndex.target.solr')}
+        </label>
+    </div>
 </f:section>
 
 <f:section name="validationResults">
     <f:form.validationResults for="{field}">
         <f:if condition="{validationResults.flattenedErrors}">
             <f:for each="{validationResults.errors}" as="error">
-                <f:be.infobox title="Error" message="{error.message}" state="2" disableIcon="0"/>
+                <f:be.infobox title="{f:translate(key: 'mod.solr.validation.error')}" message="{error.message}" state="2"/>
             </f:for>
         </f:if>
     </f:form.validationResults>
