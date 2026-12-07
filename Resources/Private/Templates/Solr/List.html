@@ -44,7 +44,10 @@
                         <c:icon identifier="actions-refresh"/>
                         {f:translate(key: 'mod.solr.button.showProgress')}
                     </button>
-                    <button type="button" id="createSolrIndexQueue" class="btn btn-default btn-sm">
+                    <button type="button"
+                            id="createSolrIndexQueue"
+                            class="btn btn-default btn-sm"
+                            data-configuration-names="{configurationNamesOfAllSites -> f:format.json()}">
                         <c:icon identifier="actions-database-import"/>
                         {f:translate(key: 'mod.solr.button.createIndexQueue')}
                     </button>
@@ -97,6 +100,14 @@
                                         <c:icon identifier="actions-delete"/>
                                         {f:translate(key: 'mod.solr.action.clearIndex')}
                                     </f:link.action>
+                                    <button type="button"
+                                            class="btn btn-default btn-sm t3js-solr-create-index-queue"
+                                            title="{f:translate(key: 'mod.solr.action.createIndexQueue')}"
+                                            data-site-title="{site.rootPageRecord.title}"
+                                            data-configuration-names="{site.solrConfiguration.enabledIndexQueueConfigurationNames -> f:format.json()}">
+                                        <c:icon identifier="actions-database-import"/>
+                                        {f:translate(key: 'mod.solr.action.createIndexQueue')}
+                                    </button>
                                 </div>
                             </td>
                         </tr>

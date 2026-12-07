@@ -46,7 +46,7 @@
 				<source>Show Solr progress</source>
 			</trans-unit>
 			<trans-unit id="mod.solr.button.createIndexQueue" xml:space="preserve" approved="yes">
-				<source>Create Solr index queue</source>
+				<source>Create Solr index queue…</source>
 			</trans-unit>
 			<trans-unit id="mod.solr.table.uid" xml:space="preserve" approved="yes">
 				<source>UID</source>
@@ -71,6 +71,9 @@
 			</trans-unit>
 			<trans-unit id="mod.solr.action.clearIndex" xml:space="preserve" approved="yes">
 				<source>Clear index…</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.action.createIndexQueue" xml:space="preserve" approved="yes">
+				<source>Create index queue…</source>
 			</trans-unit>
 			<trans-unit id="mod.solr.noRootPages.title" xml:space="preserve" approved="yes">
 				<source>No root pages found</source>
@@ -164,6 +167,60 @@
 			</trans-unit>
 			<trans-unit id="mod.solr.validation.error" xml:space="preserve" approved="yes">
 				<source>Error</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.indexQueueModal.title" xml:space="preserve" approved="yes">
+				<source>Create Solr index queue</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.indexQueueModal.description.allSites" xml:space="preserve" approved="yes">
+				<source>Select the index queue configurations to be initialized for all root pages. Configurations that are not enabled for a root page are skipped.</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.indexQueueModal.description.site" xml:space="preserve" approved="yes">
+				<source>Select the index queue configurations to be initialized for root page "%s" (UID %s).</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.indexQueueModal.configurations" xml:space="preserve" approved="yes">
+				<source>Index queue configurations</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.indexQueueModal.noSelection" xml:space="preserve" approved="yes">
+				<source>Please select at least one configuration.</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.indexQueueModal.selectAll" xml:space="preserve" approved="yes">
+				<source>Select all</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.indexQueueModal.deselectAll" xml:space="preserve" approved="yes">
+				<source>Deselect all</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.indexQueueModal.noConfigurations" xml:space="preserve" approved="yes">
+				<source>No enabled index queue configurations found.</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.indexQueueModal.button.cancel" xml:space="preserve" approved="yes">
+				<source>Cancel</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.indexQueueModal.button.create" xml:space="preserve" approved="yes">
+				<source>Create index queue</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.status.created" xml:space="preserve" approved="yes">
+				<source>Created: %s</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.status.failed" xml:space="preserve" approved="yes">
+				<source>Failed: %s</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.status.nothingToCreate" xml:space="preserve" approved="yes">
+				<source>No selected configuration enabled</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.notification.success.title" xml:space="preserve" approved="yes">
+				<source>Success</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.notification.created.allSites" xml:space="preserve" approved="yes">
+				<source>The index queue has been created for all root pages.</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.notification.created.site" xml:space="preserve" approved="yes">
+				<source>The index queue has been created for root page "%s".</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.notification.error.title" xml:space="preserve" approved="yes">
+				<source>Error</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.notification.error.message" xml:space="preserve" approved="yes">
+				<source>The request for at least one root page failed. Please check the logs.</source>
 			</trans-unit>
 
 			<trans-unit id="fileMetaData.title">
