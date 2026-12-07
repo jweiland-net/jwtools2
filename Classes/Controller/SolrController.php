@@ -17,6 +17,7 @@ use ApacheSolrForTypo3\Solr\IndexQueue\Item;
 use ApacheSolrForTypo3\Solr\IndexQueue\Queue;
 use ApacheSolrForTypo3\Solr\System\Configuration\TypoScriptConfiguration;
 use JWeiland\Jwtools2\Backend\SolrDocHeader;
+use JWeiland\Jwtools2\Domain\Repository\SolrRootPageRepository;
 use JWeiland\Jwtools2\Service\SolrService;
 use JWeiland\Jwtools2\Traits\InjectPageRendererTrait;
 use JWeiland\Jwtools2\Traits\InjectRegistryTrait;
@@ -41,6 +42,7 @@ class SolrController extends AbstractController
     public function __construct(
         ModuleTemplateFactory $moduleTemplateFactory,
         private readonly ConnectionPool $connectionPool,
+        private readonly SolrRootPageRepository $solrRootPageRepository,
     ) {
         parent::__construct($moduleTemplateFactory);
     }
@@ -84,55 +86,16 @@ class SolrController extends AbstractController
 
     public function listAction(): ResponseInterface
     {
-        $sites = $this->sortSitesByRootPageUid($this->solrRepository->findAllAvailableSites());
         $this->pageRenderer->addInlineLanguageLabelFile(
             'EXT:jwtools2/Resources/Private/Language/locallang.xlf',
             'mod.solr.js.',
         );
 
-        $this->moduleTemplate->assign('sites', $sites);
-        $this->moduleTemplate->assign('configurationNamesOfAllSites', $this->getEnabledConfigurationNamesOfSites($sites));
+        // No TypoScript here: configuration names are loaded lazily via AJAX
+        $this->moduleTemplate->assign('rootPages', $this->solrRootPageRepository->findAll());
         $this->moduleTemplate->assign('currentRootPageUid', $this->registry->get('jwtools2-solr', 'rootPageId', 0));
 
         return $this->moduleTemplate->renderResponse('Solr/List');
-    }
-
-    /**
-     * Union of the enabled index queue configuration names of all given sites
-     * in order of their first occurrence.
-     *
-     * @param Site[] $sites
-     * @return string[]
-     */
-    private function getEnabledConfigurationNamesOfSites(array $sites): array
-    {
-        $configurationNames = [];
-        foreach ($sites as $site) {
-            $configurationNames = array_merge(
-                $configurationNames,
-                $site->getSolrConfiguration()->getEnabledIndexQueueConfigurationNames(),
-            );
-        }
-
-        return array_values(array_unique($configurationNames));
-    }
-
-    /**
-     * Sort sites by root page UID for display purposes only.
-     * Do not move this into SolrRepository::findAllAvailableSites(),
-     * as NextRunViewHelper relies on the original order of that method.
-     *
-     * @param Site[] $sites
-     * @return Site[]
-     */
-    private function sortSitesByRootPageUid(array $sites): array
-    {
-        uasort(
-            $sites,
-            static fn(Site $site, Site $otherSite): int => $site->getRootPageId() <=> $otherSite->getRootPageId(),
-        );
-
-        return $sites;
     }
 
     public function showAction(int $rootPageUid): ResponseInterface
@@ -278,10 +241,9 @@ class SolrController extends AbstractController
             'EXT:jwtools2/Resources/Private/Language/locallang.xlf',
             'mod.solr.js.',
         );
-        $sites = $this->sortSitesByRootPageUid($this->solrRepository->findAllAvailableSites());
 
-        $this->moduleTemplate->assign('sites', $sites);
-        $this->moduleTemplate->assign('configurationNamesOfAllSites', $this->getEnabledConfigurationNamesOfSites($sites));
+        // Step 1 (configuration names) is loaded lazily by clear-full-index.js
+        $this->moduleTemplate->assign('rootPages', $this->solrRootPageRepository->findAll());
 
         return $this->moduleTemplate->renderResponse('Solr/ShowClearFullIndexForm');
     }
