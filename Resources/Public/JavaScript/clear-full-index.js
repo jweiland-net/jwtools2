@@ -1,8 +1,15 @@
-import AjaxRequest from '@typo3/core/ajax/ajax-request.js';
 import Notification from '@typo3/backend/notification.js';
 import { BUSY_ATTRIBUTE, BUSY_EVENT } from '@jweiland/jwtools2/clear-index-form.js';
-
-const LABEL_PREFIX = 'mod.solr.js.';
+import {
+  RootPageLoopError,
+  createSkippedBadge,
+  formatCounts,
+  getErrorMessage,
+  getRootPageUid,
+  label,
+  loadConfigurationNames,
+  processRootPages,
+} from '@jweiland/jwtools2/solr-root-pages.js';
 
 /**
  * Module: @jweiland/jwtools2/clear-full-index
@@ -10,12 +17,18 @@ const LABEL_PREFIX = 'mod.solr.js.';
  * Clears the selected index entries of all root pages listed in the table.
  * Root pages are processed one after another (one AJAX request per root page),
  * so a single request never has to clear all root pages within
- * max_execution_time.
+ * max_execution_time. Root pages without usable Solr configuration are
+ * skipped, a real error stops the run (see STOP_ON_ERROR in solr-root-pages.js).
+ *
+ * Step 1 (the union of the index queue configurations of all root pages)
+ * needs TypoScript of every site. It is not rendered on page load, but loaded
+ * here in batches and rendered as checkboxes with class "configurationNames".
  *
  * The submit button is owned by @jweiland/jwtools2/clear-index-form.js
- * (enabled only with a complete selection). While a run is active, this module
- * marks the form as busy and dispatches BUSY_EVENT, so the selection guard
- * keeps the button disabled and re-evaluates it once the run has finished.
+ * (enabled only with a complete selection). While configurations are loaded
+ * or a run is active, this module marks the form as busy and dispatches
+ * BUSY_EVENT, so the selection guard keeps the button disabled and
+ * re-evaluates it (including the new checkboxes) once that has finished.
  */
 class ClearFullIndex {
   constructor() {
@@ -29,7 +42,70 @@ class ClearFullIndex {
         event.preventDefault();
         this.start();
       });
+      this.loadConfigurations();
     }
+  }
+
+  async loadConfigurations() {
+    const state = this.form.querySelector('[data-clear-index-role="configurations-state"]');
+    const list = this.form.querySelector('[data-clear-index-role="configurations-list"]');
+    if (!state || !list) {
+      return;
+    }
+
+    this.setRunning(true);
+    try {
+      const rootPageUids = this.getRows().map(getRootPageUid);
+      const progress = state.querySelector('[data-clear-index-role="configurations-progress"]') || state;
+      const result = await loadConfigurationNames(rootPageUids, (processed, total) => {
+        progress.textContent = label('configurationNames.loading', processed, total);
+      });
+      this.renderConfigurations(state, list, result.configurationNames);
+    } catch (error) {
+      this.renderState(state, 'alert alert-danger mb-0', label('configurationNames.error', getErrorMessage(error)));
+    } finally {
+      this.setRunning(false);
+    }
+  }
+
+  renderConfigurations(state, list, configurationNames) {
+    if (configurationNames.length === 0) {
+      this.renderState(state, 'text-variant mb-0', label('indexQueueModal.noConfigurations'));
+      return;
+    }
+
+    state.remove();
+    list.replaceChildren(...configurationNames.map((name, index) => this.createCheckbox(name, index)));
+  }
+
+  renderState(state, className, text) {
+    const element = document.createElement('p');
+    element.className = className;
+    element.textContent = text;
+    state.replaceWith(element);
+  }
+
+  /**
+   * Unchecked by default, like the former server-side rendering of this destructive form.
+   */
+  createCheckbox(configurationName, index) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'form-check';
+
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.id = `configurationName-${index}`;
+    checkbox.className = 'form-check-input configurationNames';
+    checkbox.name = 'configurationNames[]';
+    checkbox.value = configurationName;
+
+    const labelElement = document.createElement('label');
+    labelElement.className = 'form-check-label';
+    labelElement.htmlFor = checkbox.id;
+    labelElement.textContent = configurationName;
+
+    wrapper.append(checkbox, labelElement);
+    return wrapper;
   }
 
   async start() {
@@ -40,52 +116,54 @@ class ClearFullIndex {
     const configurationNames = this.getCheckedValues('input.configurationNames:checked');
     const clear = this.getCheckedValues('input.clear:checked');
     if (configurationNames.length === 0 || clear.length === 0) {
-      Notification.warning(this.label('notification.error.title'), this.label('clearFullIndex.selectionMissing'));
+      Notification.warning(label('notification.error.title'), label('clearFullIndex.selectionMissing'));
       return;
     }
 
     this.setRunning(true);
     try {
-      await this.processRows(this.getRows(), { configurationNames, clear });
-      Notification.success(this.label('notification.success.title'), this.label('clearFullIndex.notification.success'));
+      const counts = await this.processRows(this.getRows(), configurationNames, clear);
+      this.displayResult(counts);
     } catch (error) {
-      Notification.error(this.label('notification.error.title'), error.message);
+      this.displayError(error);
     } finally {
       this.setRunning(false);
     }
   }
 
   /**
-   * Process rows sequentially. Stops at the first failing root page.
+   * Process rows sequentially. Skipped root pages get a neutral badge and the run continues.
    */
-  async processRows(rows, payload) {
-    for (const row of rows) {
-      const rootPageUid = row.querySelector('.rootPageUid').dataset.rootPageUid;
-      this.renderStatus(row, 'badge badge-info', this.label('clearFullIndex.status.running'));
-      try {
-        await this.clearRow(rootPageUid, payload);
-      } catch (error) {
-        this.renderStatus(row, 'badge badge-danger', this.label('clearFullIndex.status.failed'));
-        throw new Error(this.label('clearFullIndex.notification.error', rootPageUid, error?.message || 'Request failed'));
-      }
-      this.renderStatus(row, 'badge badge-success', this.label('clearFullIndex.status.cleared'));
-    }
+  processRows(rows, configurationNames, clear) {
+    return processRootPages(rows, {
+      route: 'jwtools2_clearIndex',
+      // Array values must be sent as "name[]", otherwise PHP receives one comma separated string
+      payload: { 'configurationNames[]': configurationNames, 'clear[]': clear },
+      onStart: (row) => this.renderStatus(row, 'badge badge-info', label('clearFullIndex.status.running')),
+      onDone: (row) => this.renderStatus(row, 'badge badge-success', label('clearFullIndex.status.cleared')),
+      onSkipped: (row, data) => this.showStatus(row, createSkippedBadge(data)),
+      onError: (row) => this.renderStatus(row, 'badge badge-danger', label('clearFullIndex.status.failed')),
+    });
   }
 
-  async clearRow(rootPageUid, payload) {
-    const formData = new FormData();
-    formData.append('rootPageUid', rootPageUid);
-    // Array values must be sent as "name[]", otherwise PHP receives one comma separated string
-    payload.configurationNames.forEach((name) => formData.append('configurationNames[]', name));
-    payload.clear.forEach((target) => formData.append('clear[]', target));
-
-    const response = await new AjaxRequest(TYPO3.settings.ajaxUrls.jwtools2_clearIndex).post(formData);
-    const data = await response.resolve('json');
-    if (!data?.success) {
-      throw new Error(data?.message || 'Request failed');
+  displayResult(counts) {
+    const text = `${label('clearFullIndex.notification.success')} ${formatCounts(counts)}`;
+    if (counts.failed > 0) {
+      Notification.warning(label('notification.warning.title'), text);
+      return;
     }
+    Notification.success(label('notification.success.title'), text);
+  }
 
-    return data;
+  displayError(error) {
+    if (error instanceof RootPageLoopError) {
+      Notification.error(
+        label('notification.error.title'),
+        `${label('clearFullIndex.notification.error', error.rootPageUid, error.message)} ${formatCounts(error.counts)}`,
+      );
+      return;
+    }
+    Notification.error(label('notification.error.title'), getErrorMessage(error));
   }
 
   getRows() {
@@ -98,10 +176,14 @@ class ClearFullIndex {
   }
 
   renderStatus(row, className, text) {
-    const status = row.querySelector('.status');
     const badge = document.createElement('span');
     badge.className = className;
     badge.textContent = text;
+    this.showStatus(row, badge);
+  }
+
+  showStatus(row, badge) {
+    const status = row.querySelector('.status');
     status.replaceChildren(badge);
     status.style.display = 'block';
   }
@@ -118,14 +200,6 @@ class ClearFullIndex {
       this.form.removeAttribute(BUSY_ATTRIBUTE);
     }
     this.form.dispatchEvent(new CustomEvent(BUSY_EVENT, { detail: { isBusy: isRunning } }));
-  }
-
-  label(key, ...values) {
-    let text = window.TYPO3?.lang?.[LABEL_PREFIX + key] || key;
-    values.forEach((value) => {
-      text = text.replace('%s', () => String(value));
-    });
-    return text;
   }
 }
 

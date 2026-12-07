@@ -31,6 +31,10 @@ return [
         'path' => '/jwtools2/createSolrIndexQueue',
         'target' => AjaxSolrController::class . '::createIndexQueueAction',
     ],
+    'jwtools2_getSolrConfigurationNames' => [
+        'path' => '/jwtools2/getSolrConfigurationNames',
+        'target' => AjaxSolrController::class . '::getConfigurationNamesAction',
+    ],
     'jwtools2_getSolrProgress' => [
         'path' => '/jwtools2/getSolrProgress',
         'target' => AjaxSolrController::class . '::getProgressAction',

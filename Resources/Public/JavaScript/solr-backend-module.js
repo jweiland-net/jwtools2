@@ -1,11 +1,19 @@
-import AjaxRequest from '@typo3/core/ajax/ajax-request.js';
 import Modal from '@typo3/backend/modal.js';
 import Notification from '@typo3/backend/notification.js';
 import Severity from '@typo3/backend/severity.js';
+import {
+  RootPageLoopError,
+  createSkippedBadge,
+  formatCounts,
+  getErrorMessage,
+  getRootPageUid,
+  label,
+  loadConfigurationNames,
+  processRootPages,
+} from '@jweiland/jwtools2/solr-root-pages.js';
 
 const ROW_SELECTOR = '#solrSites tbody tr';
 const ROW_BUTTON_SELECTOR = '.t3js-solr-create-index-queue';
-const LABEL_PREFIX = 'mod.solr.js.';
 
 /**
  * Module: @jweiland/jwtools2/solr-backend-module
@@ -15,6 +23,8 @@ class SolrIndex {
     this.showSolrProgressButton = document.getElementById('showSolrProgress');
     this.createSolrIndexQueueButton = document.getElementById('createSolrIndexQueue');
     this.isRunning = false;
+    // Union of the configuration names of all root pages, loaded once per page view
+    this.configurationNamesOfAllSites = null;
     this.init();
   }
 
@@ -54,40 +64,74 @@ class SolrIndex {
 
   showSolrProgress() {
     this.runExclusive(async () => {
-      await this.processRows(this.getRows(), 'jwtools2_getSolrProgress', {}, (row, response) => {
+      const counts = await this.processRows(this.getRows(), 'jwtools2_getSolrProgress', {}, (row, response) => {
         row.querySelector('.status').innerHTML = `
           <div class="progress" role="progressbar" aria-label="Solr progress" aria-valuenow="${response.progress}" aria-valuemin="0" aria-valuemax="100">
             <div class="progress-bar" style="width: ${response.progress}%;"></div>
           </div>
           <small class="text-variant">${response.progress}% complete</small>`;
       });
-      this.displaySuccess('Solr Status all all Sites has been updated');
+      this.displaySuccess(label('notification.progress.updated'), counts);
     });
   }
 
-  openIndexQueueModalForAllSites() {
+  async openIndexQueueModalForAllSites() {
+    const configurationNames = await this.getConfigurationNamesOfAllSites();
+    if (configurationNames === null) {
+      return;
+    }
+
     this.openIndexQueueModal(
-      this.parseConfigurationNames(this.createSolrIndexQueueButton),
-      this.label('indexQueueModal.description.allSites'),
-      (configurationNames) => this.createIndexQueue(
+      configurationNames,
+      label('indexQueueModal.description.allSites'),
+      (selectedConfigurationNames) => this.createIndexQueue(
         this.getRows(),
-        configurationNames,
-        this.label('notification.created.allSites'),
+        selectedConfigurationNames,
+        label('notification.created.allSites'),
       ),
     );
   }
 
-  openIndexQueueModalForRow(button) {
+  /**
+   * The union needs TypoScript of every site, so it is loaded in batches on first use only.
+   * Returns null if loading failed or another task is running.
+   */
+  async getConfigurationNamesOfAllSites() {
+    if (this.configurationNamesOfAllSites === null) {
+      const button = this.createSolrIndexQueueButton;
+      const result = await this.runExclusive(() => this.withButtonProgress(
+        button,
+        (onProgress) => loadConfigurationNames(this.getRows().map(getRootPageUid), onProgress),
+      ));
+      this.configurationNamesOfAllSites = result ? result.configurationNames : null;
+    }
+
+    return this.configurationNamesOfAllSites;
+  }
+
+  async openIndexQueueModalForRow(button) {
     const row = button.closest('tr');
-    const rootPageUid = row.querySelector('.rootPageUid').dataset.rootPageUid;
+    const rootPageUid = getRootPageUid(row);
     const siteTitle = button.dataset.siteTitle || '';
+    const result = await this.runExclusive(() => loadConfigurationNames([rootPageUid]));
+    if (!result) {
+      return;
+    }
+
+    const site = result.sites[0];
+    if (site?.skipped === true) {
+      row.querySelector('.status').replaceChildren(createSkippedBadge(site));
+      Notification.info(label('notification.skipped.title'), label('notification.skipped.site', siteTitle, site.message));
+      return;
+    }
+
     this.openIndexQueueModal(
-      this.parseConfigurationNames(button),
-      this.label('indexQueueModal.description.site', siteTitle, rootPageUid),
+      result.configurationNames,
+      label('indexQueueModal.description.site', siteTitle, rootPageUid),
       (configurationNames) => this.createIndexQueue(
         [row],
         configurationNames,
-        this.label('notification.created.site', siteTitle),
+        label('notification.created.site', siteTitle),
       ),
     );
   }
@@ -95,19 +139,26 @@ class SolrIndex {
   createIndexQueue(rows, configurationNames, successMessage) {
     this.runExclusive(async () => {
       const payload = { 'configurationNames[]': configurationNames };
-      await this.processRows(rows, 'jwtools2_createSolrIndexQueue', payload, (row, response) => {
+      const counts = await this.processRows(rows, 'jwtools2_createSolrIndexQueue', payload, (row, response) => {
         this.renderIndexQueueStatus(row, response);
       });
-      this.displaySuccess(successMessage);
+      this.displaySuccess(successMessage, counts);
     });
   }
 
-  parseConfigurationNames(element) {
+  /**
+   * Shows the loading progress ("x/y") inside the button while the task runs.
+   */
+  async withButtonProgress(button, task) {
+    const originalContent = Array.from(button?.childNodes || []);
+    const onProgress = (processed, total) => {
+      button?.replaceChildren(label('configurationNames.loading', processed, total));
+    };
     try {
-      const configurationNames = JSON.parse(element?.dataset.configurationNames || '[]');
-      return Array.isArray(configurationNames) ? configurationNames : [];
-    } catch {
-      return [];
+      onProgress(0, this.getRows().length);
+      return await task(onProgress);
+    } finally {
+      button?.replaceChildren(...originalContent);
     }
   }
 
@@ -118,7 +169,7 @@ class SolrIndex {
 
     const content = this.buildModalContent(configurationNames, description);
     const buttons = [{
-      text: this.label('indexQueueModal.button.cancel'),
+      text: label('indexQueueModal.button.cancel'),
       btnClass: 'btn-default',
       name: 'cancel',
       trigger: (event, modal) => modal.hideModal(),
@@ -126,7 +177,7 @@ class SolrIndex {
 
     if (configurationNames.length > 0) {
       buttons.push({
-        text: this.label('indexQueueModal.button.create'),
+        text: label('indexQueueModal.button.create'),
         btnClass: 'btn-primary',
         name: 'create',
         active: true,
@@ -135,7 +186,7 @@ class SolrIndex {
     }
 
     const modal = Modal.advanced({
-      title: this.label('indexQueueModal.title'),
+      title: label('indexQueueModal.title'),
       content,
       severity: Severity.notice,
       buttons,
@@ -171,12 +222,12 @@ class SolrIndex {
   buildModalContent(configurationNames, description) {
     const content = document.createElement('div');
     if (configurationNames.length === 0) {
-      content.append(this.createElement('p', 'mb-0', this.label('indexQueueModal.noConfigurations')));
+      content.append(this.createElement('p', 'mb-0', label('indexQueueModal.noConfigurations')));
       return content;
     }
 
     const fieldset = document.createElement('fieldset');
-    fieldset.append(this.createElement('legend', 'form-label h6', this.label('indexQueueModal.configurations')));
+    fieldset.append(this.createElement('legend', 'form-label h6', label('indexQueueModal.configurations')));
     configurationNames.forEach((configurationName, index) => {
       fieldset.append(this.buildCheckbox(configurationName, `jwtools2-index-queue-configuration-${index}`));
     });
@@ -184,7 +235,7 @@ class SolrIndex {
     const hint = this.createElement(
       'div',
       'alert alert-warning mt-3 mb-0 t3js-no-selection-hint',
-      this.label('indexQueueModal.noSelection'),
+      label('indexQueueModal.noSelection'),
     );
     hint.setAttribute('role', 'alert');
     hint.hidden = true;
@@ -197,7 +248,7 @@ class SolrIndex {
    * Allows to deselect all configurations at once, e.g. to run only a single one.
    */
   buildToggleButton(content) {
-    const button = this.createElement('button', 'btn btn-default btn-sm mb-3', this.label('indexQueueModal.deselectAll'));
+    const button = this.createElement('button', 'btn btn-default btn-sm mb-3', label('indexQueueModal.deselectAll'));
     button.type = 'button';
     button.addEventListener('click', () => {
       const checkboxes = Array.from(content.querySelectorAll('input[type="checkbox"]'));
@@ -209,7 +260,7 @@ class SolrIndex {
     });
     content.addEventListener('change', () => {
       const hasSelection = this.getSelectedConfigurationNames(content).length > 0;
-      button.textContent = this.label(hasSelection ? 'indexQueueModal.deselectAll' : 'indexQueueModal.selectAll');
+      button.textContent = label(hasSelection ? 'indexQueueModal.deselectAll' : 'indexQueueModal.selectAll');
     });
     return button;
   }
@@ -223,10 +274,10 @@ class SolrIndex {
     checkbox.value = configurationName;
     checkbox.checked = true;
 
-    const label = this.createElement('label', 'form-check-label', configurationName);
-    label.htmlFor = id;
+    const labelElement = this.createElement('label', 'form-check-label', configurationName);
+    labelElement.htmlFor = id;
 
-    wrapper.append(checkbox, label);
+    wrapper.append(checkbox, labelElement);
     return wrapper;
   }
 
@@ -247,13 +298,13 @@ class SolrIndex {
     const badges = [];
 
     if (initialized.length > 0) {
-      badges.push(this.createElement('span', 'badge badge-success', this.label('status.created', initialized.join(', '))));
+      badges.push(this.createElement('span', 'badge badge-success', label('status.created', initialized.join(', '))));
     }
     if (failed.length > 0) {
-      badges.push(this.createElement('span', 'badge badge-warning', this.label('status.failed', failed.join(', '))));
+      badges.push(this.createElement('span', 'badge badge-warning', label('status.failed', failed.join(', '))));
     }
     if (badges.length === 0) {
-      badges.push(this.createElement('span', 'badge badge-info', this.label('status.nothingToCreate')));
+      badges.push(this.createElement('span', 'badge badge-info', label('status.nothingToCreate')));
     }
 
     row.querySelector('.status').replaceChildren(...badges);
@@ -261,18 +312,20 @@ class SolrIndex {
 
   /**
    * Prevents parallel runs: all trigger buttons are disabled until the task has finished.
+   * Returns the result of the task, or undefined if it failed or another task is running.
    */
   async runExclusive(task) {
     if (this.isRunning) {
-      return;
+      return undefined;
     }
 
     this.isRunning = true;
     this.setTriggerButtonsDisabled(true);
     try {
-      await task();
-    } catch {
-      this.displayError();
+      return await task();
+    } catch (error) {
+      this.displayError(error);
+      return undefined;
     } finally {
       this.isRunning = false;
       this.setTriggerButtonsDisabled(false);
@@ -286,49 +339,45 @@ class SolrIndex {
   }
 
   /**
-   * Process the given rows one after another. Stops at the first failing row.
+   * Process the given rows one after another. Skipped root pages get a neutral badge and
+   * the loop continues. A real error stops the loop (see STOP_ON_ERROR in solr-root-pages.js).
    * The given rows are not modified, so every run starts with the complete list.
    */
-  async processRows(rows, route, payload, onRowSuccess) {
-    for (const row of rows) {
-      // Requests are sent sequentially on purpose to keep the server load low
-      const response = await this.processRow(row, route, payload);
-      onRowSuccess(row, response);
-    }
-  }
-
-  async processRow(row, route, payload) {
-    const formData = new FormData();
-    formData.append('rootPageUid', row.querySelector('.rootPageUid').dataset.rootPageUid);
-    Object.entries(payload).forEach(([key, value]) => {
-      (Array.isArray(value) ? value : [value]).forEach((item) => formData.append(key, item));
+  processRows(rows, route, payload, onRowSuccess) {
+    return processRootPages(rows, {
+      route,
+      payload,
+      onDone: onRowSuccess,
+      onSkipped: (row, response) => row.querySelector('.status').replaceChildren(createSkippedBadge(response)),
+      onError: (row) => row.querySelector('.status').replaceChildren(
+        this.createElement('span', 'badge badge-danger', label('status.error')),
+      ),
     });
+  }
 
-    const response = await new AjaxRequest(TYPO3.settings.ajaxUrls[route]).post(formData);
-    const data = await response.resolve('json');
-    if (!data?.success) {
-      throw new Error(data?.message || 'Request failed');
+  /**
+   * Success message plus counts, e.g. "340 done, 5 skipped.".
+   * With STOP_ON_ERROR disabled, failed root pages turn it into a warning.
+   */
+  displaySuccess(message, counts) {
+    const text = counts ? `${message} ${formatCounts(counts)}` : message;
+    if (counts?.failed > 0) {
+      Notification.warning(label('notification.warning.title'), text);
+      return;
     }
-
-    return data;
+    Notification.success(label('notification.success.title'), text);
   }
 
-  label(key, ...values) {
-    let text = window.TYPO3?.lang?.[LABEL_PREFIX + key] || key;
-    values.forEach((value) => {
-      text = text.replace('%s', () => String(value));
-    });
-    return text;
-  }
-
-  displaySuccess(label) {
-    if (typeof label === 'string' && label !== '') {
-      Notification.success(this.label('notification.success.title'), label);
+  displayError(error) {
+    if (error instanceof RootPageLoopError) {
+      Notification.error(
+        label('notification.error.title'),
+        `${label('notification.error.rootPage', error.rootPageUid, error.message)} ${formatCounts(error.counts)}`,
+      );
+      return;
     }
-  }
-
-  displayError() {
-    Notification.error(this.label('notification.error.title'), this.label('notification.error.message'));
+    const message = error ? `${label('notification.error.message')} (${getErrorMessage(error)})` : label('notification.error.message');
+    Notification.error(label('notification.error.title'), message);
   }
 }
 

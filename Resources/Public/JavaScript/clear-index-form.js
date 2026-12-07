@@ -10,6 +10,9 @@
  *   - form[data-clear-index-form]
  *   - [data-clear-index-group="configurations|targets"] fieldsets with the checkboxes
  *   - [data-clear-index-role="summary"] and [data-clear-index-role="submit"]
+ * Checkboxes may be added later (e.g. the configurations of the "Clear full index"
+ * form are loaded via AJAX). The module that adds them keeps the form busy meanwhile
+ * and dispatches BUSY_EVENT afterwards, which re-evaluates the selection.
  *
  * Another module may process the form asynchronously (see clear-full-index.js).
  * While it runs, it sets the attribute BUSY_ATTRIBUTE on the form and dispatches

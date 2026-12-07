@@ -199,7 +199,7 @@
 				<source>Required: select at least one configuration. The list combines the configurations of all sites, so not every site has to use each of them.</source>
 			</trans-unit>
 			<trans-unit id="mod.solr.clearFullIndex.summary.ready.sites" xml:space="preserve" approved="yes">
-				<source>Sites affected: %s (all sites listed below)</source>
+				<source>Sites affected: %s (all sites listed below, root pages without usable Solr configuration are skipped)</source>
 			</trans-unit>
 			<trans-unit id="mod.solr.clearFullIndex.warning.message" xml:space="preserve" approved="yes">
 				<source>The selected entries of ALL listed sites will be deleted immediately. They have to be added to the index queue and indexed again afterwards.</source>
@@ -212,6 +212,24 @@
 			</trans-unit>
 			<trans-unit id="mod.solr.validation.error" xml:space="preserve" approved="yes">
 				<source>Error</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearFullIndex.configurations.loading" xml:space="preserve" approved="yes">
+				<source>Loading the index queue configurations of all root pages…</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.skipReason.pageNotFound" xml:space="preserve" approved="yes">
+				<source>root page not found</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.skipReason.noSiteRoot" xml:space="preserve" approved="yes">
+				<source>page is not marked as site root</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.skipReason.noSolrSite" xml:space="preserve" approved="yes">
+				<source>no Solr site available</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.skipReason.solrDisabled" xml:space="preserve" approved="yes">
+				<source>no Solr configuration</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.skipReason.noIndexConfiguration" xml:space="preserve" approved="yes">
+				<source>no enabled index queue configuration</source>
 			</trans-unit>
 			<trans-unit id="mod.solr.js.indexQueueModal.title" xml:space="preserve" approved="yes">
 				<source>Create Solr index queue</source>
@@ -284,6 +302,39 @@
 			</trans-unit>
 			<trans-unit id="mod.solr.js.clearFullIndex.notification.error" xml:space="preserve" approved="yes">
 				<source>Clearing root page %s failed: %s</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.status.skipped" xml:space="preserve" approved="yes">
+				<source>Skipped: %s</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.status.error" xml:space="preserve" approved="yes">
+				<source>Error</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.notification.counts" xml:space="preserve" approved="yes">
+				<source>%s done, %s skipped.</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.notification.countsWithErrors" xml:space="preserve" approved="yes">
+				<source>%s done, %s skipped, %s failed.</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.notification.progress.updated" xml:space="preserve" approved="yes">
+				<source>The Solr progress has been updated for all root pages.</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.notification.warning.title" xml:space="preserve" approved="yes">
+				<source>Finished with errors</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.notification.skipped.title" xml:space="preserve" approved="yes">
+				<source>Skipped</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.notification.skipped.site" xml:space="preserve" approved="yes">
+				<source>Root page "%s" was skipped: %s</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.notification.error.rootPage" xml:space="preserve" approved="yes">
+				<source>Processing root page %s failed: %s</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.configurationNames.loading" xml:space="preserve" approved="yes">
+				<source>Loading configurations… %s/%s</source>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.configurationNames.error" xml:space="preserve" approved="yes">
+				<source>The index queue configurations could not be loaded: %s</source>
 			</trans-unit>
 
 			<trans-unit id="fileMetaData.title">

@@ -21,18 +21,16 @@
                 <f:render section="step"
                           arguments="{number: 1, group: 'configurations', title: 'mod.solr.clearIndex.step.configurations.title', help: 'mod.solr.clearFullIndex.step.configurations.help'}"
                           contentAs="choices">
-                    <f:for each="{configurationNamesOfAllSites}" as="enabledConfigurationName">
-                        <div class="form-check">
-                            <f:form.checkbox id="configurationName-{enabledConfigurationName}"
-                                             class="form-check-input configurationNames"
-                                             name="configurationNames"
-                                             multiple="1"
-                                             value="{enabledConfigurationName}"/>
-                            <label class="form-check-label" for="configurationName-{enabledConfigurationName}">
-                                {enabledConfigurationName}
-                            </label>
-                        </div>
-                    </f:for>
+                    <f:comment>
+                        The union of all configuration names needs TypoScript of each site.
+                        It is loaded in batches by @jweiland/jwtools2/clear-full-index.js,
+                        which renders the checkboxes (class "configurationNames") into this list.
+                    </f:comment>
+                    <div class="d-flex align-items-center gap-2" data-clear-index-role="configurations-state" aria-live="polite">
+                        <c:icon identifier="spinner-circle-dark"/>
+                        <span data-clear-index-role="configurations-progress">{f:translate(key: 'mod.solr.clearFullIndex.configurations.loading')}</span>
+                    </div>
+                    <div data-clear-index-role="configurations-list"></div>
                 </f:render>
             </div>
 
@@ -57,7 +55,7 @@
                     {f:translate(key: 'mod.solr.clearIndex.step.review.title')}
                 </h2>
 
-                <f:render section="summary" arguments="{siteCount: '{sites -> f:count()}'}"/>
+                <f:render section="summary" arguments="{siteCount: '{rootPages -> f:count()}'}"/>
 
                 <f:be.infobox title="{f:translate(key: 'mod.solr.clearIndex.warning.title')}" state="1">
                     {f:translate(key: 'mod.solr.clearFullIndex.warning.message')}
@@ -75,7 +73,7 @@
     </f:form>
 
     <h2>{f:translate(key: 'mod.solr.clearFullIndex.sites')}</h2>
-    <f:if condition="{sites}">
+    <f:if condition="{rootPages}">
         <f:then>
             <div class="table-fit">
                 <table class="table table-striped table-hover">
@@ -87,12 +85,12 @@
                     </tr>
                     </thead>
                     <tbody>
-                    <f:for each="{sites}" as="site">
+                    <f:for each="{rootPages}" as="rootPage">
                         <tr>
-                            <td class="col-min rootPageUid" data-root-page-uid="{site.rootPageRecord.uid}">
-                                {site.rootPageRecord.uid}
+                            <td class="col-min rootPageUid" data-root-page-uid="{rootPage.uid}">
+                                {rootPage.uid}
                             </td>
-                            <td class="col-title">{site.rootPageRecord.title}</td>
+                            <td class="col-title">{rootPage.title}</td>
                             <td>
                                 <div class="status" style="display: none;">
                                     <c:icon identifier="spinner-circle-dark"/>

@@ -264,8 +264,8 @@
 				<target>Erforderlich: Wählen Sie mindestens eine Konfiguration aus. Die Liste fasst die Konfigurationen aller Seiten zusammen, daher muss nicht jede Seite jede davon verwenden.</target>
 			</trans-unit>
 			<trans-unit id="mod.solr.clearFullIndex.summary.ready.sites" xml:space="preserve" approved="yes">
-				<source>Sites affected: %s (all sites listed below)</source>
-				<target>Betroffene Seiten: %s (alle unten aufgeführten Seiten)</target>
+				<source>Sites affected: %s (all sites listed below, root pages without usable Solr configuration are skipped)</source>
+				<target>Betroffene Seiten: %s (alle unten aufgeführten Seiten, Root-Seiten ohne nutzbare Solr-Konfiguration werden übersprungen)</target>
 			</trans-unit>
 			<trans-unit id="mod.solr.clearFullIndex.warning.message" xml:space="preserve" approved="yes">
 				<source>The selected entries of ALL listed sites will be deleted immediately. They have to be added to the index queue and indexed again afterwards.</source>
@@ -282,6 +282,30 @@
 			<trans-unit id="mod.solr.validation.error" xml:space="preserve" approved="yes">
 				<source>Error</source>
 				<target>Fehler</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.clearFullIndex.configurations.loading" xml:space="preserve" approved="yes">
+				<source>Loading the index queue configurations of all root pages…</source>
+				<target>Die Index-Queue-Konfigurationen aller Root-Seiten werden geladen…</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.skipReason.pageNotFound" xml:space="preserve" approved="yes">
+				<source>root page not found</source>
+				<target>Root-Seite nicht gefunden</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.skipReason.noSiteRoot" xml:space="preserve" approved="yes">
+				<source>page is not marked as site root</source>
+				<target>Seite ist nicht als Root-Seite markiert</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.skipReason.noSolrSite" xml:space="preserve" approved="yes">
+				<source>no Solr site available</source>
+				<target>keine Solr-Site verfügbar</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.skipReason.solrDisabled" xml:space="preserve" approved="yes">
+				<source>no Solr configuration</source>
+				<target>keine Solr-Konfiguration</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.skipReason.noIndexConfiguration" xml:space="preserve" approved="yes">
+				<source>no enabled index queue configuration</source>
+				<target>keine aktivierte Index-Queue-Konfiguration</target>
 			</trans-unit>
 			<trans-unit id="mod.solr.js.indexQueueModal.title" xml:space="preserve" approved="yes">
 				<source>Create Solr index queue</source>
@@ -378,6 +402,50 @@
 			<trans-unit id="mod.solr.js.clearFullIndex.notification.error" xml:space="preserve" approved="yes">
 				<source>Clearing root page %s failed: %s</source>
 				<target>Das Leeren der Root-Seite %s ist fehlgeschlagen: %s</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.status.skipped" xml:space="preserve" approved="yes">
+				<source>Skipped: %s</source>
+				<target>Übersprungen: %s</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.status.error" xml:space="preserve" approved="yes">
+				<source>Error</source>
+				<target>Fehler</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.notification.counts" xml:space="preserve" approved="yes">
+				<source>%s done, %s skipped.</source>
+				<target>%s erledigt, %s übersprungen.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.notification.countsWithErrors" xml:space="preserve" approved="yes">
+				<source>%s done, %s skipped, %s failed.</source>
+				<target>%s erledigt, %s übersprungen, %s fehlgeschlagen.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.notification.progress.updated" xml:space="preserve" approved="yes">
+				<source>The Solr progress has been updated for all root pages.</source>
+				<target>Der Solr-Fortschritt wurde für alle Root-Seiten aktualisiert.</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.notification.warning.title" xml:space="preserve" approved="yes">
+				<source>Finished with errors</source>
+				<target>Mit Fehlern abgeschlossen</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.notification.skipped.title" xml:space="preserve" approved="yes">
+				<source>Skipped</source>
+				<target>Übersprungen</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.notification.skipped.site" xml:space="preserve" approved="yes">
+				<source>Root page "%s" was skipped: %s</source>
+				<target>Die Root-Seite „%s“ wurde übersprungen: %s</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.notification.error.rootPage" xml:space="preserve" approved="yes">
+				<source>Processing root page %s failed: %s</source>
+				<target>Die Verarbeitung der Root-Seite %s ist fehlgeschlagen: %s</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.configurationNames.loading" xml:space="preserve" approved="yes">
+				<source>Loading configurations… %s/%s</source>
+				<target>Konfigurationen werden geladen… %s/%s</target>
+			</trans-unit>
+			<trans-unit id="mod.solr.js.configurationNames.error" xml:space="preserve" approved="yes">
+				<source>The index queue configurations could not be loaded: %s</source>
+				<target>Die Index-Queue-Konfigurationen konnten nicht geladen werden: %s</target>
 			</trans-unit>
 
 			<trans-unit id="fileMetaData.title">

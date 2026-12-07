@@ -34,7 +34,7 @@
 
     <h2>{f:translate(key: 'mod.solr.configuredRootPages')}</h2>
 
-    <f:if condition="{sites}">
+    <f:if condition="{rootPages}">
         <f:then>
             <p>{f:translate(key: 'mod.solr.configuredRootPages.description')}</p>
 
@@ -44,10 +44,13 @@
                         <c:icon identifier="actions-refresh"/>
                         {f:translate(key: 'mod.solr.button.showProgress')}
                     </button>
+                    <f:comment>
+                        The configuration names need TypoScript of each site.
+                        They are loaded lazily via AJAX when the modal is opened.
+                    </f:comment>
                     <button type="button"
                             id="createSolrIndexQueue"
-                            class="btn btn-default btn-sm"
-                            data-configuration-names="{configurationNamesOfAllSites -> f:format.json()}">
+                            class="btn btn-default btn-sm">
                         <c:icon identifier="actions-database-import"/>
                         {f:translate(key: 'mod.solr.button.createIndexQueue')}
                     </button>
@@ -65,15 +68,15 @@
                     </tr>
                     </thead>
                     <tbody>
-                    <f:for each="{sites}" as="site">
-                        <f:variable name="isCurrentSite" value="{f:if(condition: '{site.rootPageRecord.uid} == {currentRootPageUid}', then: 1, else: 0)}"/>
+                    <f:for each="{rootPages}" as="rootPage">
+                        <f:variable name="isCurrentSite" value="{f:if(condition: '{rootPage.uid} == {currentRootPageUid}', then: 1, else: 0)}"/>
                         <tr class="{f:if(condition: isCurrentSite, then: 'table-info')}">
-                            <td class="col-min rootPageUid" data-root-page-uid="{site.rootPageRecord.uid}">
-                                {site.rootPageRecord.uid}
+                            <td class="col-min rootPageUid" data-root-page-uid="{rootPage.uid}">
+                                {rootPage.uid}
                             </td>
                             <td class="col-title">
-                                <f:link.action action="show" arguments="{rootPageUid: site.rootPageRecord.uid}">
-                                    {site.rootPageRecord.title}
+                                <f:link.action action="show" arguments="{rootPageUid: rootPage.uid}">
+                                    {rootPage.title}
                                 </f:link.action>
                                 <f:if condition="{isCurrentSite}">
                                     <span class="badge badge-info ms-1">
@@ -87,14 +90,14 @@
                             <td class="col-control nowrap text-end">
                                 <div class="btn-group" role="group">
                                     <f:link.action action="show"
-                                                   arguments="{rootPageUid: site.rootPageRecord.uid}"
+                                                   arguments="{rootPageUid: rootPage.uid}"
                                                    class="btn btn-default btn-sm"
                                                    title="{f:translate(key: 'mod.solr.action.show')}">
                                         <c:icon identifier="actions-eye"/>
                                         <span class="visually-hidden">{f:translate(key: 'mod.solr.action.show')}</span>
                                     </f:link.action>
                                     <f:link.action action="showClearIndexForm"
-                                                   arguments="{rootPageUid: site.rootPageRecord.uid}"
+                                                   arguments="{rootPageUid: rootPage.uid}"
                                                    class="btn btn-default btn-sm"
                                                    title="{f:translate(key: 'mod.solr.action.clearIndex')}">
                                         <c:icon identifier="actions-delete"/>
@@ -103,8 +106,7 @@
                                     <button type="button"
                                             class="btn btn-default btn-sm t3js-solr-create-index-queue"
                                             title="{f:translate(key: 'mod.solr.action.createIndexQueue')}"
-                                            data-site-title="{site.rootPageRecord.title}"
-                                            data-configuration-names="{site.solrConfiguration.enabledIndexQueueConfigurationNames -> f:format.json()}">
+                                            data-site-title="{rootPage.title}">
                                         <c:icon identifier="actions-database-import"/>
                                         {f:translate(key: 'mod.solr.action.createIndexQueue')}
                                     </button>
